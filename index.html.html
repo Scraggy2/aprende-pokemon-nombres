@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprende los Pokémon · Gen 1–9</title>
+<meta name="description" content="Aprende los nombres de los 1025 Pokémon (generaciones 1 a 9) en español: por orden alfabético o de la Pokédex, uno a uno o en un mapa completo.">
+<meta name="theme-color" content="#0b0e22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aprende los Pokémon · Gen 1–9">
+<meta property="og:description" content="Escribe el nombre de cada Pokémon viendo su imagen. Por orden alfabético o de la Pokédex.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fff' stroke='%23111' stroke-width='4'/%3E%3Cpath d='M2 32a30 30 0 0 1 60 0z' fill='%23ee3b3b' stroke='%23111' stroke-width='4'/%3E%3Cpath d='M2 32h60' stroke='%23111' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff' stroke='%23111' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#ee3b3b;--ink:#10142b;--card:#ffffff14;--line:#ffffff26;--yellow:#ffd23f;--green:#3ddc84;--bad:#ff5a6e}
+html,body{height:100%}
+body{font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;color:#fff;background:var(--ink);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.bg{position:fixed;inset:0;z-index:0;background:
+  radial-gradient(1200px 700px at 15% 10%,#3a2a8c66,transparent 60%),
+  radial-gradient(1000px 700px at 90% 95%,#ee3b3b55,transparent 60%),
+  linear-gradient(160deg,#141a42,#0b0e22)}
+.ball{position:fixed;z-index:0;border-radius:50%;opacity:.07;pointer-events:none;
+  background:linear-gradient(#ee3b3b 0 46%,#111 46% 54%,#fff 54%);border:10px solid #111}
+.ball::after{content:"";position:absolute;left:50%;top:50%;width:28%;height:28%;transform:translate(-50%,-50%);
+  background:#fff;border:10px solid #111;border-radius:50%}
+.b1{width:620px;height:620px;left:-190px;bottom:-200px;transform:rotate(-18deg)}
+.b2{width:360px;height:360px;right:-90px;top:-100px;transform:rotate(25deg)}
+.screen{position:relative;z-index:1;min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px}
+.screen.on{display:flex;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* LANDING */
+.logo{font-size:.95rem;letter-spacing:.35em;text-transform:uppercase;color:var(--yellow);margin-bottom:14px;font-weight:600}
+h1{font-size:clamp(2.4rem,7vw,5.6rem);line-height:1;text-align:center;font-weight:700;letter-spacing:.02em;
+  text-shadow:0 4px 0 #0006,0 0 40px #ee3b3b66}
+h1 span{color:var(--yellow)}
+.sub{margin:12px 0 30px;opacity:.75;font-size:1.1rem;text-align:center}
+.gens{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:980px}
+.gen{width:152px;padding:14px 12px;border-radius:18px;background:var(--card);border:2px solid var(--line);
+  transition:.2s;text-align:center;backdrop-filter:blur(6px);position:relative}
+.gen:hover{transform:translateY(-3px);background:#ffffff22}
+.gen .num{font-size:1.9rem;font-weight:700;line-height:1}
+.gen .reg{font-size:1rem;opacity:.9}
+.gen .rng{font-size:.8rem;opacity:.6}
+.gen.sel{border-color:var(--yellow);background:#ffd23f26;box-shadow:0 0 0 4px #ffd23f22}
+.gen.sel::after{content:"✓";position:absolute;top:8px;right:12px;color:var(--yellow);font-weight:700}
+.all{margin-top:14px;padding:6px 18px;border-radius:99px;border:2px solid var(--line);font-size:.95rem;opacity:.85}
+.all:hover{background:#ffffff1a}
+.count{margin:16px 0 8px;font-size:1.05rem;opacity:.8;min-height:1.5em}
+.modes{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.mode{width:300px;padding:20px 22px;border-radius:22px;text-align:left;background:linear-gradient(135deg,var(--red),#c21f4a);
+  box-shadow:0 8px 0 #7d1230,0 14px 30px #0006;transition:.15s}
+.mode.alt{background:linear-gradient(135deg,#3b82f6,#6a3de8);box-shadow:0 8px 0 #2a2a8a,0 14px 30px #0006}
+.mode:hover{transform:translateY(-3px)}
+.mode:active{transform:translateY(5px);box-shadow:0 3px 0 #0006}
+.mode:disabled{opacity:.35;pointer-events:none}
+.mode b{display:block;font-size:1.35rem}
+.mode small{opacity:.88;font-size:.95rem}
+
+/* GAME */
+.top{width:100%;max-width:640px;display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.back{padding:8px 14px;border-radius:99px;border:2px solid var(--line);font-size:.9rem}
+.back:hover{background:#ffffff1a}
+.prog{flex:1;height:12px;border-radius:99px;background:#ffffff1c;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--green));transition:width .4s}
+.pn{font-size:.95rem;opacity:.85;min-width:84px;text-align:right}
+.card{width:100%;max-width:640px;border-radius:28px;background:var(--card);border:2px solid var(--line);
+  padding:22px 22px 26px;display:flex;flex-direction:column;align-items:center;backdrop-filter:blur(8px)}
+.tag{font-size:.9rem;opacity:.7;letter-spacing:.08em;height:1.3em}
+.art{position:relative;width:min(300px,62vw);height:min(300px,62vw);display:grid;place-items:center;margin:4px 0}
+.art::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(#ffffff30,transparent 70%)}
+.art img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 14px #0008);transition:transform .3s}
+.art img.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.12) rotate(-3deg)}}
+.types{display:flex;gap:8px;margin:6px 0 14px;min-height:30px}
+.type{padding:3px 16px;border-radius:99px;font-weight:600;font-size:.95rem;text-shadow:0 1px 2px #0006;border:2px solid #ffffff55}
+.row{display:flex;gap:8px;width:100%}
+input{flex:1;min-width:0;font:inherit;font-size:1.35rem;text-align:center;padding:12px 14px;border-radius:16px;
+  border:3px solid var(--line);background:#0b0e2288;color:#fff;outline:none;transition:.2s}
+input:focus{border-color:var(--yellow)}
+input.ok{border-color:var(--green);background:#3ddc8426}
+input.help{border-color:var(--yellow);background:#ffd23f22}
+input.no{border-color:var(--bad);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.go{padding:0 22px;border-radius:16px;background:var(--yellow);color:#1b1b1b;font-weight:700;font-size:1.1rem}
+.go:hover{filter:brightness(1.08)}
+.msg{min-height:3em;margin-top:12px;text-align:center;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+.msg.ok{color:var(--green)} .msg.no{color:var(--bad)} .msg.help{color:var(--yellow)}
+.msg b{font-size:1.25rem}
+.tools{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.tool{padding:8px 16px;border-radius:99px;border:2px solid var(--line);font-size:.95rem}
+.tool:hover{background:#ffffff1a}
+.tool.pri{border-color:var(--yellow);color:var(--yellow)}
+.hint{margin-top:10px;font-size:.8rem;opacity:.5}
+
+/* END */
+.end h2{font-size:clamp(2rem,5vw,3.4rem);text-align:center}
+.stats{display:flex;gap:14px;margin:22px 0;flex-wrap:wrap;justify-content:center}
+.stat{padding:14px 24px;border-radius:18px;background:var(--card);border:2px solid var(--line);text-align:center;min-width:130px}
+.stat b{font-size:2.2rem;display:block;line-height:1}
+.review{max-width:760px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px;max-height:26vh;overflow:auto}
+.chip{padding:4px 12px;border-radius:99px;background:#ffffff1c;font-size:.9rem}
+.chip.h{background:#ffd23f33}.chip.s{background:#ff5a6e33}
+
+.foot{margin-top:28px;font-size:.75rem;opacity:.5;text-align:center;max-width:560px}
+.foot a{color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* FORMAT TOGGLE */
+.fmt{display:flex;gap:6px;padding:5px;border-radius:99px;background:#ffffff14;border:2px solid var(--line);margin:6px 0 14px}
+.fmt button{padding:8px 20px;border-radius:99px;font-size:1rem;opacity:.7;transition:.2s}
+.fmt button.on{background:var(--yellow);color:#1b1b1b;opacity:1;font-weight:600}
+
+/* MAP */
+#map.screen{justify-content:flex-start;align-items:stretch;padding:0}
+.mbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;
+  background:#0b0e22dd;backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.mbar .prog{min-width:120px}
+.mcount{font-weight:600;min-width:120px;text-align:right}
+.mbar .tool.on{background:var(--yellow);color:#1b1b1b;border-color:var(--yellow)}
+#mapBody{padding:8px 20px 60px}
+.grp{margin-top:22px}
+.grp h3{font-size:1.4rem;margin-bottom:10px;color:var(--yellow);display:flex;align-items:baseline;gap:10px}
+.grp h3 small{font-size:.85rem;color:#fff;opacity:.55;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cell{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 10px;border-radius:16px;
+  background:var(--card);border:2px solid var(--line);transition:border-color .2s,background .2s}
+.cell:focus-within{border-color:var(--yellow)}
+.cell .n{position:absolute;top:6px;left:9px;font-size:.72rem;opacity:.55}
+.cell .cf{position:absolute;top:2px;right:4px;font-size:.9rem;opacity:.55;padding:2px 4px}
+.cell .cf:hover{opacity:1}
+.cell img{width:96px;height:96px;object-fit:contain;image-rendering:pixelated;margin-top:6px}
+.cell .ty{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.cell .ty i{font-style:normal;font-size:.68rem;font-weight:600;padding:1px 8px;border-radius:99px;text-shadow:0 1px 2px #0006}
+.cell input{width:100%;font-size:.95rem;padding:6px 6px;border-width:2px;border-radius:10px}
+.cell .hn{font-size:.7rem;color:var(--bad);min-height:1em;text-align:center}
+.cell.ok{border-color:var(--green);background:#3ddc8422}
+.cell.help{border-color:var(--yellow);background:#ffd23f1c}
+.cell.done .cf{display:none}
+.cell input:disabled{opacity:1;-webkit-text-fill-color:#fff}
+.cell.no input{border-color:var(--bad);animation:shake .4s}
+
+@media(max-width:560px){.gen{width:46%}.mode{width:100%}.grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="ball b1"></div><div class="ball b2"></div>
+
+<!-- LANDING -->
+<section id="home" class="screen on">
+  <div class="logo">Pokémon · Generaciones 1–9</div>
+  <h1>¿CÓMO QUIERES<br><span>APRENDER?</span></h1>
+  <p class="sub">Elige qué generaciones quieres estudiar</p>
+  <div class="gens" id="gens"></div>
+  <button class="all" id="allBtn">Seleccionar todas</button>
+  <div class="count" id="count"></div>
+  <div class="fmt" id="fmt">
+    <button data-f="map" class="on">🗺️ Mapa completo</button>
+    <button data-f="one">1️⃣ Uno a uno</button>
+  </div>
+  <div class="modes">
+    <button class="mode alt" id="mAlpha"><b>🔤 Orden alfabético</b><small>De la A a la Z, escribe el nombre de cada uno</small></button>
+    <button class="mode" id="mDex"><b>📖 Orden de la Pokédex</b><small>Del nº 1 en adelante, como en el juego</small></button>
+  </div>
+  <footer class="foot">Proyecto de fans sin ánimo de lucro. Pokémon y sus nombres son marcas de Nintendo, Game Freak y Creatures Inc. Datos e imágenes: <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>.</footer>
+</section>
+<noscript><p style="position:relative;z-index:2;padding:40px;text-align:center">Esta página necesita JavaScript para funcionar.</p></noscript>
+
+<!-- GAME -->
+<section id="game" class="screen">
+  <div class="top">
+    <button class="back" id="back">← Salir</button>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="pn" id="pn"></div>
+  </div>
+  <div class="card">
+    <div class="tag" id="tag"></div>
+    <div class="art"><img id="img" alt="¿Qué Pokémon es?"></div>
+    <div class="types" id="types"></div>
+    <div class="row">
+      <input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe el nombre…">
+      <button class="go" id="go">OK</button>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="tools">
+      <button class="tool pri" id="fill">✨ Completar nombre</button>
+      <button class="tool" id="skip">Saltar →</button>
+    </div>
+    <div class="hint">Enter para comprobar · Tab para completar · Las tildes no importan</div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map" class="screen">
+  <div class="mbar">
+    <button class="back" id="mback">← Salir</button>
+    <div class="prog"><i id="mbar"></i></div>
+    <div class="mcount" id="mcount"></div>
+    <button class="tool" id="mfilter">Solo pendientes</button>
+    <button class="tool" id="mreset">↺ Reiniciar</button>
+  </div>
+  <div id="mapBody"></div>
+</section>
+
+<!-- END -->
+<section id="end" class="screen end">
+  <h2>🎉 ¡Ronda terminada!</h2>
+  <div class="stats">
+    <div class="stat"><b id="sOk" style="color:var(--green)">0</b>acertados</div>
+    <div class="stat"><b id="sHelp" style="color:var(--yellow)">0</b>con ayuda</div>
+    <div class="stat"><b id="sSkip" style="color:var(--bad)">0</b>saltados</div>
+  </div>
+  <div class="review" id="review"></div>
+  <div class="modes">
+    <button class="mode alt" id="again"><b>🔁 Repetir ronda</b><small>Los mismos Pokémon</small></button>
+    <button class="mode" id="menu"><b>🏠 Menú principal</b><small>Cambiar generaciones u orden</small></button>
+  </div>
+</section>
+
+<script>
+const DATA = [{"i":1,"g":1,"n":"Bulbasaur","t":["Planta","Veneno"]},{"i":2,"g":1,"n":"Ivysaur","t":["Planta","Veneno"]},{"i":3,"g":1,"n":"Venusaur","t":["Planta","Veneno"]},{"i":4,"g":1,"n":"Charmander","t":["Fuego"]},{"i":5,"g":1,"n":"Charmeleon","t":["Fuego"]},{"i":6,"g":1,"n":"Charizard","t":["Fuego","Volador"]},{"i":7,"g":1,"n":"Squirtle","t":["Agua"]},{"i":8,"g":1,"n":"Wartortle","t":["Agua"]},{"i":9,"g":1,"n":"Blastoise","t":["Agua"]},{"i":10,"g":1,"n":"Caterpie","t":["Bicho"]},{"i":11,"g":1,"n":"Metapod","t":["Bicho"]},{"i":12,"g":1,"n":"Butterfree","t":["Bicho","Volador"]},{"i":13,"g":1,"n":"Weedle","t":["Bicho","Veneno"]},{"i":14,"g":1,"n":"Kakuna","t":["Bicho","Veneno"]},{"i":15,"g":1,"n":"Beedrill","t":["Bicho","Veneno"]},{"i":16,"g":1,"n":"Pidgey","t":["Normal","Volador"]},{"i":17,"g":1,"n":"Pidgeotto","t":["Normal","Volador"]},{"i":18,"g":1,"n":"Pidgeot","t":["Normal","Volador"]},{"i":19,"g":1,"n":"Rattata","t":["Normal"]},{"i":20,"g":1,"n":"Raticate","t":["Normal"]},{"i":21,"g":1,"n":"Spearow","t":["Normal","Volador"]},{"i":22,"g":1,"n":"Fearow","t":["Normal","Volador"]},{"i":23,"g":1,"n":"Ekans","t":["Veneno"]},{"i":24,"g":1,"n":"Arbok","t":["Veneno"]},{"i":25,"g":1,"n":"Pikachu","t":["Eléctrico"]},{"i":26,"g":1,"n":"Raichu","t":["Eléctrico"]},{"i":27,"g":1,"n":"Sandshrew","t":["Tierra"]},{"i":28,"g":1,"n":"Sandslash","t":["Tierra"]},{"i":29,"g":1,"n":"Nidoran♀","t":["Veneno"]},{"i":30,"g":1,"n":"Nidorina","t":["Veneno"]},{"i":31,"g":1,"n":"Nidoqueen","t":["Veneno","Tierra"]},{"i":32,"g":1,"n":"Nidoran♂","t":["Veneno"]},{"i":33,"g":1,"n":"Nidorino","t":["Veneno"]},{"i":34,"g":1,"n":"Nidoking","t":["Veneno","Tierra"]},{"i":35,"g":1,"n":"Clefairy","t":["Hada"]},{"i":36,"g":1,"n":"Clefable","t":["Hada"]},{"i":37,"g":1,"n":"Vulpix","t":["Fuego"]},{"i":38,"g":1,"n":"Ninetales","t":["Fuego"]},{"i":39,"g":1,"n":"Jigglypuff","t":["Normal","Hada"]},{"i":40,"g":1,"n":"Wigglytuff","t":["Normal","Hada"]},{"i":41,"g":1,"n":"Zubat","t":["Veneno","Volador"]},{"i":42,"g":1,"n":"Golbat","t":["Veneno","Volador"]},{"i":43,"g":1,"n":"Oddish","t":["Planta","Veneno"]},{"i":44,"g":1,"n":"Gloom","t":["Planta","Veneno"]},{"i":45,"g":1,"n":"Vileplume","t":["Planta","Veneno"]},{"i":46,"g":1,"n":"Paras","t":["Bicho","Planta"]},{"i":47,"g":1,"n":"Parasect","t":["Bicho","Planta"]},{"i":48,"g":1,"n":"Venonat","t":["Bicho","Veneno"]},{"i":49,"g":1,"n":"Venomoth","t":["Bicho","Veneno"]},{"i":50,"g":1,"n":"Diglett","t":["Tierra"]},{"i":51,"g":1,"n":"Dugtrio","t":["Tierra"]},{"i":52,"g":1,"n":"Meowth","t":["Normal"]},{"i":53,"g":1,"n":"Persian","t":["Normal"]},{"i":54,"g":1,"n":"Psyduck","t":["Agua"]},{"i":55,"g":1,"n":"Golduck","t":["Agua"]},{"i":56,"g":1,"n":"Mankey","t":["Lucha"]},{"i":57,"g":1,"n":"Primeape","t":["Lucha"]},{"i":58,"g":1,"n":"Growlithe","t":["Fuego"]},{"i":59,"g":1,"n":"Arcanine","t":["Fuego"]},{"i":60,"g":1,"n":"Poliwag","t":["Agua"]},{"i":61,"g":1,"n":"Poliwhirl","t":["Agua"]},{"i":62,"g":1,"n":"Poliwrath","t":["Agua","Lucha"]},{"i":63,"g":1,"n":"Abra","t":["Psíquico"]},{"i":64,"g":1,"n":"Kadabra","t":["Psíquico"]},{"i":65,"g":1,"n":"Alakazam","t":["Psíquico"]},{"i":66,"g":1,"n":"Machop","t":["Lucha"]},{"i":67,"g":1,"n":"Machoke","t":["Lucha"]},{"i":68,"g":1,"n":"Machamp","t":["Lucha"]},{"i":69,"g":1,"n":"Bellsprout","t":["Planta","Veneno"]},{"i":70,"g":1,"n":"Weepinbell","t":["Planta","Veneno"]},{"i":71,"g":1,"n":"Victreebel","t":["Planta","Veneno"]},{"i":72,"g":1,"n":"Tentacool","t":["Agua","Veneno"]},{"i":73,"g":1,"n":"Tentacruel","t":["Agua","Veneno"]},{"i":74,"g":1,"n":"Geodude","t":["Roca","Tierra"]},{"i":75,"g":1,"n":"Graveler","t":["Roca","Tierra"]},{"i":76,"g":1,"n":"Golem","t":["Roca","Tierra"]},{"i":77,"g":1,"n":"Ponyta","t":["Fuego"]},{"i":78,"g":1,"n":"Rapidash","t":["Fuego"]},{"i":79,"g":1,"n":"Slowpoke","t":["Agua","Psíquico"]},{"i":80,"g":1,"n":"Slowbro","t":["Agua","Psíquico"]},{"i":81,"g":1,"n":"Magnemite","t":["Eléctrico","Acero"]},{"i":82,"g":1,"n":"Magneton","t":["Eléctrico","Acero"]},{"i":83,"g":1,"n":"Farfetch’d","t":["Normal","Volador"]},{"i":84,"g":1,"n":"Doduo","t":["Normal","Volador"]},{"i":85,"g":1,"n":"Dodrio","t":["Normal","Volador"]},{"i":86,"g":1,"n":"Seel","t":["Agua"]},{"i":87,"g":1,"n":"Dewgong","t":["Agua","Hielo"]},{"i":88,"g":1,"n":"Grimer","t":["Veneno"]},{"i":89,"g":1,"n":"Muk","t":["Veneno"]},{"i":90,"g":1,"n":"Shellder","t":["Agua"]},{"i":91,"g":1,"n":"Cloyster","t":["Agua","Hielo"]},{"i":92,"g":1,"n":"Gastly","t":["Fantasma","Veneno"]},{"i":93,"g":1,"n":"Haunter","t":["Fantasma","Veneno"]},{"i":94,"g":1,"n":"Gengar","t":["Fantasma","Veneno"]},{"i":95,"g":1,"n":"Onix","t":["Roca","Tierra"]},{"i":96,"g":1,"n":"Drowzee","t":["Psíquico"]},{"i":97,"g":1,"n":"Hypno","t":["Psíquico"]},{"i":98,"g":1,"n":"Krabby","t":["Agua"]},{"i":99,"g":1,"n":"Kingler","t":["Agua"]},{"i":100,"g":1,"n":"Voltorb","t":["Eléctrico"]},{"i":101,"g":1,"n":"Electrode","t":["Eléctrico"]},{"i":102,"g":1,"n":"Exeggcute","t":["Planta","Psíquico"]},{"i":103,"g":1,"n":"Exeggutor","t":["Planta","Psíquico"]},{"i":104,"g":1,"n":"Cubone","t":["Tierra"]},{"i":105,"g":1,"n":"Marowak","t":["Tierra"]},{"i":106,"g":1,"n":"Hitmonlee","t":["Lucha"]},{"i":107,"g":1,"n":"Hitmonchan","t":["Lucha"]},{"i":108,"g":1,"n":"Lickitung","t":["Normal"]},{"i":109,"g":1,"n":"Koffing","t":["Veneno"]},{"i":110,"g":1,"n":"Weezing","t":["Veneno"]},{"i":111,"g":1,"n":"Rhyhorn","t":["Tierra","Roca"]},{"i":112,"g":1,"n":"Rhydon","t":["Tierra","Roca"]},{"i":113,"g":1,"n":"Chansey","t":["Normal"]},{"i":114,"g":1,"n":"Tangela","t":["Planta"]},{"i":115,"g":1,"n":"Kangaskhan","t":["Normal"]},{"i":116,"g":1,"n":"Horsea","t":["Agua"]},{"i":117,"g":1,"n":"Seadra","t":["Agua"]},{"i":118,"g":1,"n":"Goldeen","t":["Agua"]},{"i":119,"g":1,"n":"Seaking","t":["Agua"]},{"i":120,"g":1,"n":"Staryu","t":["Agua"]},{"i":121,"g":1,"n":"Starmie","t":["Agua","Psíquico"]},{"i":122,"g":1,"n":"Mr. Mime","t":["Psíquico","Hada"]},{"i":123,"g":1,"n":"Scyther","t":["Bicho","Volador"]},{"i":124,"g":1,"n":"Jynx","t":["Hielo","Psíquico"]},{"i":125,"g":1,"n":"Electabuzz","t":["Eléctrico"]},{"i":126,"g":1,"n":"Magmar","t":["Fuego"]},{"i":127,"g":1,"n":"Pinsir","t":["Bicho"]},{"i":128,"g":1,"n":"Tauros","t":["Normal"]},{"i":129,"g":1,"n":"Magikarp","t":["Agua"]},{"i":130,"g":1,"n":"Gyarados","t":["Agua","Volador"]},{"i":131,"g":1,"n":"Lapras","t":["Agua","Hielo"]},{"i":132,"g":1,"n":"Ditto","t":["Normal"]},{"i":133,"g":1,"n":"Eevee","t":["Normal"]},{"i":134,"g":1,"n":"Vaporeon","t":["Agua"]},{"i":135,"g":1,"n":"Jolteon","t":["Eléctrico"]},{"i":136,"g":1,"n":"Flareon","t":["Fuego"]},{"i":137,"g":1,"n":"Porygon","t":["Normal"]},{"i":138,"g":1,"n":"Omanyte","t":["Roca","Agua"]},{"i":139,"g":1,"n":"Omastar","t":["Roca","Agua"]},{"i":140,"g":1,"n":"Kabuto","t":["Roca","Agua"]},{"i":141,"g":1,"n":"Kabutops","t":["Roca","Agua"]},{"i":142,"g":1,"n":"Aerodactyl","t":["Roca","Volador"]},{"i":143,"g":1,"n":"Snorlax","t":["Normal"]},{"i":144,"g":1,"n":"Articuno","t":["Hielo","Volador"]},{"i":145,"g":1,"n":"Zapdos","t":["Eléctrico","Volador"]},{"i":146,"g":1,"n":"Moltres","t":["Fuego","Volador"]},{"i":147,"g":1,"n":"Dratini","t":["Dragón"]},{"i":148,"g":1,"n":"Dragonair","t":["Dragón"]},{"i":149,"g":1,"n":"Dragonite","t":["Dragón","Volador"]},{"i":150,"g":1,"n":"Mewtwo","t":["Psíquico"]},{"i":151,"g":1,"n":"Mew","t":["Psíquico"]},{"i":152,"g":2,"n":"Chikorita","t":["Planta"]},{"i":153,"g":2,"n":"Bayleef","t":["Planta"]},{"i":154,"g":2,"n":"Meganium","t":["Planta"]},{"i":155,"g":2,"n":"Cyndaquil","t":["Fuego"]},{"i":156,"g":2,"n":"Quilava","t":["Fuego"]},{"i":157,"g":2,"n":"Typhlosion","t":["Fuego"]},{"i":158,"g":2,"n":"Totodile","t":["Agua"]},{"i":159,"g":2,"n":"Croconaw","t":["Agua"]},{"i":160,"g":2,"n":"Feraligatr","t":["Agua"]},{"i":161,"g":2,"n":"Sentret","t":["Normal"]},{"i":162,"g":2,"n":"Furret","t":["Normal"]},{"i":163,"g":2,"n":"Hoothoot","t":["Normal","Volador"]},{"i":164,"g":2,"n":"Noctowl","t":["Normal","Volador"]},{"i":165,"g":2,"n":"Ledyba","t":["Bicho","Volador"]},{"i":166,"g":2,"n":"Ledian","t":["Bicho","Volador"]},{"i":167,"g":2,"n":"Spinarak","t":["Bicho","Veneno"]},{"i":168,"g":2,"n":"Ariados","t":["Bicho","Veneno"]},{"i":169,"g":2,"n":"Crobat","t":["Veneno","Volador"]},{"i":170,"g":2,"n":"Chinchou","t":["Agua","Eléctrico"]},{"i":171,"g":2,"n":"Lanturn","t":["Agua","Eléctrico"]},{"i":172,"g":2,"n":"Pichu","t":["Eléctrico"]},{"i":173,"g":2,"n":"Cleffa","t":["Hada"]},{"i":174,"g":2,"n":"Igglybuff","t":["Normal","Hada"]},{"i":175,"g":2,"n":"Togepi","t":["Hada"]},{"i":176,"g":2,"n":"Togetic","t":["Hada","Volador"]},{"i":177,"g":2,"n":"Natu","t":["Psíquico","Volador"]},{"i":178,"g":2,"n":"Xatu","t":["Psíquico","Volador"]},{"i":179,"g":2,"n":"Mareep","t":["Eléctrico"]},{"i":180,"g":2,"n":"Flaaffy","t":["Eléctrico"]},{"i":181,"g":2,"n":"Ampharos","t":["Eléctrico"]},{"i":182,"g":2,"n":"Bellossom","t":["Planta"]},{"i":183,"g":2,"n":"Marill","t":["Agua","Hada"]},{"i":184,"g":2,"n":"Azumarill","t":["Agua","Hada"]},{"i":185,"g":2,"n":"Sudowoodo","t":["Roca"]},{"i":186,"g":2,"n":"Politoed","t":["Agua"]},{"i":187,"g":2,"n":"Hoppip","t":["Planta","Volador"]},{"i":188,"g":2,"n":"Skiploom","t":["Planta","Volador"]},{"i":189,"g":2,"n":"Jumpluff","t":["Planta","Volador"]},{"i":190,"g":2,"n":"Aipom","t":["Normal"]},{"i":191,"g":2,"n":"Sunkern","t":["Planta"]},{"i":192,"g":2,"n":"Sunflora","t":["Planta"]},{"i":193,"g":2,"n":"Yanma","t":["Bicho","Volador"]},{"i":194,"g":2,"n":"Wooper","t":["Agua","Tierra"]},{"i":195,"g":2,"n":"Quagsire","t":["Agua","Tierra"]},{"i":196,"g":2,"n":"Espeon","t":["Psíquico"]},{"i":197,"g":2,"n":"Umbreon","t":["Siniestro"]},{"i":198,"g":2,"n":"Murkrow","t":["Siniestro","Volador"]},{"i":199,"g":2,"n":"Slowking","t":["Agua","Psíquico"]},{"i":200,"g":2,"n":"Misdreavus","t":["Fantasma"]},{"i":201,"g":2,"n":"Unown","t":["Psíquico"]},{"i":202,"g":2,"n":"Wobbuffet","t":["Psíquico"]},{"i":203,"g":2,"n":"Girafarig","t":["Normal","Psíquico"]},{"i":204,"g":2,"n":"Pineco","t":["Bicho"]},{"i":205,"g":2,"n":"Forretress","t":["Bicho","Acero"]},{"i":206,"g":2,"n":"Dunsparce","t":["Normal"]},{"i":207,"g":2,"n":"Gligar","t":["Tierra","Volador"]},{"i":208,"g":2,"n":"Steelix","t":["Acero","Tierra"]},{"i":209,"g":2,"n":"Snubbull","t":["Hada"]},{"i":210,"g":2,"n":"Granbull","t":["Hada"]},{"i":211,"g":2,"n":"Qwilfish","t":["Agua","Veneno"]},{"i":212,"g":2,"n":"Scizor","t":["Bicho","Acero"]},{"i":213,"g":2,"n":"Shuckle","t":["Bicho","Roca"]},{"i":214,"g":2,"n":"Heracross","t":["Bicho","Lucha"]},{"i":215,"g":2,"n":"Sneasel","t":["Siniestro","Hielo"]},{"i":216,"g":2,"n":"Teddiursa","t":["Normal"]},{"i":217,"g":2,"n":"Ursaring","t":["Normal"]},{"i":218,"g":2,"n":"Slugma","t":["Fuego"]},{"i":219,"g":2,"n":"Magcargo","t":["Fuego","Roca"]},{"i":220,"g":2,"n":"Swinub","t":["Hielo","Tierra"]},{"i":221,"g":2,"n":"Piloswine","t":["Hielo","Tierra"]},{"i":222,"g":2,"n":"Corsola","t":["Agua","Roca"]},{"i":223,"g":2,"n":"Remoraid","t":["Agua"]},{"i":224,"g":2,"n":"Octillery","t":["Agua"]},{"i":225,"g":2,"n":"Delibird","t":["Hielo","Volador"]},{"i":226,"g":2,"n":"Mantine","t":["Agua","Volador"]},{"i":227,"g":2,"n":"Skarmory","t":["Acero","Volador"]},{"i":228,"g":2,"n":"Houndour","t":["Siniestro","Fuego"]},{"i":229,"g":2,"n":"Houndoom","t":["Siniestro","Fuego"]},{"i":230,"g":2,"n":"Kingdra","t":["Agua","Dragón"]},{"i":231,"g":2,"n":"Phanpy","t":["Tierra"]},{"i":232,"g":2,"n":"Donphan","t":["Tierra"]},{"i":233,"g":2,"n":"Porygon2","t":["Normal"]},{"i":234,"g":2,"n":"Stantler","t":["Normal"]},{"i":235,"g":2,"n":"Smeargle","t":["Normal"]},{"i":236,"g":2,"n":"Tyrogue","t":["Lucha"]},{"i":237,"g":2,"n":"Hitmontop","t":["Lucha"]},{"i":238,"g":2,"n":"Smoochum","t":["Hielo","Psíquico"]},{"i":239,"g":2,"n":"Elekid","t":["Eléctrico"]},{"i":240,"g":2,"n":"Magby","t":["Fuego"]},{"i":241,"g":2,"n":"Miltank","t":["Normal"]},{"i":242,"g":2,"n":"Blissey","t":["Normal"]},{"i":243,"g":2,"n":"Raikou","t":["Eléctrico"]},{"i":244,"g":2,"n":"Entei","t":["Fuego"]},{"i":245,"g":2,"n":"Suicune","t":["Agua"]},{"i":246,"g":2,"n":"Larvitar","t":["Roca","Tierra"]},{"i":247,"g":2,"n":"Pupitar","t":["Roca","Tierra"]},{"i":248,"g":2,"n":"Tyranitar","t":["Roca","Siniestro"]},{"i":249,"g":2,"n":"Lugia","t":["Psíquico","Volador"]},{"i":250,"g":2,"n":"Ho-Oh","t":["Fuego","Volador"]},{"i":251,"g":2,"n":"Celebi","t":["Psíquico","Planta"]},{"i":252,"g":3,"n":"Treecko","t":["Planta"]},{"i":253,"g":3,"n":"Grovyle","t":["Planta"]},{"i":254,"g":3,"n":"Sceptile","t":["Planta"]},{"i":255,"g":3,"n":"Torchic","t":["Fuego"]},{"i":256,"g":3,"n":"Combusken","t":["Fuego","Lucha"]},{"i":257,"g":3,"n":"Blaziken","t":["Fuego","Lucha"]},{"i":258,"g":3,"n":"Mudkip","t":["Agua"]},{"i":259,"g":3,"n":"Marshtomp","t":["Agua","Tierra"]},{"i":260,"g":3,"n":"Swampert","t":["Agua","Tierra"]},{"i":261,"g":3,"n":"Poochyena","t":["Siniestro"]},{"i":262,"g":3,"n":"Mightyena","t":["Siniestro"]},{"i":263,"g":3,"n":"Zigzagoon","t":["Normal"]},{"i":264,"g":3,"n":"Linoone","t":["Normal"]},{"i":265,"g":3,"n":"Wurmple","t":["Bicho"]},{"i":266,"g":3,"n":"Silcoon","t":["Bicho"]},{"i":267,"g":3,"n":"Beautifly","t":["Bicho","Volador"]},{"i":268,"g":3,"n":"Cascoon","t":["Bicho"]},{"i":269,"g":3,"n":"Dustox","t":["Bicho","Veneno"]},{"i":270,"g":3,"n":"Lotad","t":["Agua","Planta"]},{"i":271,"g":3,"n":"Lombre","t":["Agua","Planta"]},{"i":272,"g":3,"n":"Ludicolo","t":["Agua","Planta"]},{"i":273,"g":3,"n":"Seedot","t":["Planta"]},{"i":274,"g":3,"n":"Nuzleaf","t":["Planta","Siniestro"]},{"i":275,"g":3,"n":"Shiftry","t":["Planta","Siniestro"]},{"i":276,"g":3,"n":"Taillow","t":["Normal","Volador"]},{"i":277,"g":3,"n":"Swellow","t":["Normal","Volador"]},{"i":278,"g":3,"n":"Wingull","t":["Agua","Volador"]},{"i":279,"g":3,"n":"Pelipper","t":["Agua","Volador"]},{"i":280,"g":3,"n":"Ralts","t":["Psíquico","Hada"]},{"i":281,"g":3,"n":"Kirlia","t":["Psíquico","Hada"]},{"i":282,"g":3,"n":"Gardevoir","t":["Psíquico","Hada"]},{"i":283,"g":3,"n":"Surskit","t":["Bicho","Agua"]},{"i":284,"g":3,"n":"Masquerain","t":["Bicho","Volador"]},{"i":285,"g":3,"n":"Shroomish","t":["Planta"]},{"i":286,"g":3,"n":"Breloom","t":["Planta","Lucha"]},{"i":287,"g":3,"n":"Slakoth","t":["Normal"]},{"i":288,"g":3,"n":"Vigoroth","t":["Normal"]},{"i":289,"g":3,"n":"Slaking","t":["Normal"]},{"i":290,"g":3,"n":"Nincada","t":["Bicho","Tierra"]},{"i":291,"g":3,"n":"Ninjask","t":["Bicho","Volador"]},{"i":292,"g":3,"n":"Shedinja","t":["Bicho","Fantasma"]},{"i":293,"g":3,"n":"Whismur","t":["Normal"]},{"i":294,"g":3,"n":"Loudred","t":["Normal"]},{"i":295,"g":3,"n":"Exploud","t":["Normal"]},{"i":296,"g":3,"n":"Makuhita","t":["Lucha"]},{"i":297,"g":3,"n":"Hariyama","t":["Lucha"]},{"i":298,"g":3,"n":"Azurill","t":["Normal","Hada"]},{"i":299,"g":3,"n":"Nosepass","t":["Roca"]},{"i":300,"g":3,"n":"Skitty","t":["Normal"]},{"i":301,"g":3,"n":"Delcatty","t":["Normal"]},{"i":302,"g":3,"n":"Sableye","t":["Siniestro","Fantasma"]},{"i":303,"g":3,"n":"Mawile","t":["Acero","Hada"]},{"i":304,"g":3,"n":"Aron","t":["Acero","Roca"]},{"i":305,"g":3,"n":"Lairon","t":["Acero","Roca"]},{"i":306,"g":3,"n":"Aggron","t":["Acero","Roca"]},{"i":307,"g":3,"n":"Meditite","t":["Lucha","Psíquico"]},{"i":308,"g":3,"n":"Medicham","t":["Lucha","Psíquico"]},{"i":309,"g":3,"n":"Electrike","t":["Eléctrico"]},{"i":310,"g":3,"n":"Manectric","t":["Eléctrico"]},{"i":311,"g":3,"n":"Plusle","t":["Eléctrico"]},{"i":312,"g":3,"n":"Minun","t":["Eléctrico"]},{"i":313,"g":3,"n":"Volbeat","t":["Bicho"]},{"i":314,"g":3,"n":"Illumise","t":["Bicho"]},{"i":315,"g":3,"n":"Roselia","t":["Planta","Veneno"]},{"i":316,"g":3,"n":"Gulpin","t":["Veneno"]},{"i":317,"g":3,"n":"Swalot","t":["Veneno"]},{"i":318,"g":3,"n":"Carvanha","t":["Agua","Siniestro"]},{"i":319,"g":3,"n":"Sharpedo","t":["Agua","Siniestro"]},{"i":320,"g":3,"n":"Wailmer","t":["Agua"]},{"i":321,"g":3,"n":"Wailord","t":["Agua"]},{"i":322,"g":3,"n":"Numel","t":["Fuego","Tierra"]},{"i":323,"g":3,"n":"Camerupt","t":["Fuego","Tierra"]},{"i":324,"g":3,"n":"Torkoal","t":["Fuego"]},{"i":325,"g":3,"n":"Spoink","t":["Psíquico"]},{"i":326,"g":3,"n":"Grumpig","t":["Psíquico"]},{"i":327,"g":3,"n":"Spinda","t":["Normal"]},{"i":328,"g":3,"n":"Trapinch","t":["Tierra"]},{"i":329,"g":3,"n":"Vibrava","t":["Tierra","Dragón"]},{"i":330,"g":3,"n":"Flygon","t":["Tierra","Dragón"]},{"i":331,"g":3,"n":"Cacnea","t":["Planta"]},{"i":332,"g":3,"n":"Cacturne","t":["Planta","Siniestro"]},{"i":333,"g":3,"n":"Swablu","t":["Normal","Volador"]},{"i":334,"g":3,"n":"Altaria","t":["Dragón","Volador"]},{"i":335,"g":3,"n":"Zangoose","t":["Normal"]},{"i":336,"g":3,"n":"Seviper","t":["Veneno"]},{"i":337,"g":3,"n":"Lunatone","t":["Roca","Psíquico"]},{"i":338,"g":3,"n":"Solrock","t":["Roca","Psíquico"]},{"i":339,"g":3,"n":"Barboach","t":["Agua","Tierra"]},{"i":340,"g":3,"n":"Whiscash","t":["Agua","Tierra"]},{"i":341,"g":3,"n":"Corphish","t":["Agua"]},{"i":342,"g":3,"n":"Crawdaunt","t":["Agua","Siniestro"]},{"i":343,"g":3,"n":"Baltoy","t":["Tierra","Psíquico"]},{"i":344,"g":3,"n":"Claydol","t":["Tierra","Psíquico"]},{"i":345,"g":3,"n":"Lileep","t":["Roca","Planta"]},{"i":346,"g":3,"n":"Cradily","t":["Roca","Planta"]},{"i":347,"g":3,"n":"Anorith","t":["Roca","Bicho"]},{"i":348,"g":3,"n":"Armaldo","t":["Roca","Bicho"]},{"i":349,"g":3,"n":"Feebas","t":["Agua"]},{"i":350,"g":3,"n":"Milotic","t":["Agua"]},{"i":351,"g":3,"n":"Castform","t":["Normal"]},{"i":352,"g":3,"n":"Kecleon","t":["Normal"]},{"i":353,"g":3,"n":"Shuppet","t":["Fantasma"]},{"i":354,"g":3,"n":"Banette","t":["Fantasma"]},{"i":355,"g":3,"n":"Duskull","t":["Fantasma"]},{"i":356,"g":3,"n":"Dusclops","t":["Fantasma"]},{"i":357,"g":3,"n":"Tropius","t":["Planta","Volador"]},{"i":358,"g":3,"n":"Chimecho","t":["Psíquico"]},{"i":359,"g":3,"n":"Absol","t":["Siniestro"]},{"i":360,"g":3,"n":"Wynaut","t":["Psíquico"]},{"i":361,"g":3,"n":"Snorunt","t":["Hielo"]},{"i":362,"g":3,"n":"Glalie","t":["Hielo"]},{"i":363,"g":3,"n":"Spheal","t":["Hielo","Agua"]},{"i":364,"g":3,"n":"Sealeo","t":["Hielo","Agua"]},{"i":365,"g":3,"n":"Walrein","t":["Hielo","Agua"]},{"i":366,"g":3,"n":"Clamperl","t":["Agua"]},{"i":367,"g":3,"n":"Huntail","t":["Agua"]},{"i":368,"g":3,"n":"Gorebyss","t":["Agua"]},{"i":369,"g":3,"n":"Relicanth","t":["Agua","Roca"]},{"i":370,"g":3,"n":"Luvdisc","t":["Agua"]},{"i":371,"g":3,"n":"Bagon","t":["Dragón"]},{"i":372,"g":3,"n":"Shelgon","t":["Dragón"]},{"i":373,"g":3,"n":"Salamence","t":["Dragón","Volador"]},{"i":374,"g":3,"n":"Beldum","t":["Acero","Psíquico"]},{"i":375,"g":3,"n":"Metang","t":["Acero","Psíquico"]},{"i":376,"g":3,"n":"Metagross","t":["Acero","Psíquico"]},{"i":377,"g":3,"n":"Regirock","t":["Roca"]},{"i":378,"g":3,"n":"Regice","t":["Hielo"]},{"i":379,"g":3,"n":"Registeel","t":["Acero"]},{"i":380,"g":3,"n":"Latias","t":["Dragón","Psíquico"]},{"i":381,"g":3,"n":"Latios","t":["Dragón","Psíquico"]},{"i":382,"g":3,"n":"Kyogre","t":["Agua"]},{"i":383,"g":3,"n":"Groudon","t":["Tierra"]},{"i":384,"g":3,"n":"Rayquaza","t":["Dragón","Volador"]},{"i":385,"g":3,"n":"Jirachi","t":["Acero","Psíquico"]},{"i":386,"g":3,"n":"Deoxys","t":["Psíquico"]},{"i":387,"g":4,"n":"Turtwig","t":["Planta"]},{"i":388,"g":4,"n":"Grotle","t":["Planta"]},{"i":389,"g":4,"n":"Torterra","t":["Planta","Tierra"]},{"i":390,"g":4,"n":"Chimchar","t":["Fuego"]},{"i":391,"g":4,"n":"Monferno","t":["Fuego","Lucha"]},{"i":392,"g":4,"n":"Infernape","t":["Fuego","Lucha"]},{"i":393,"g":4,"n":"Piplup","t":["Agua"]},{"i":394,"g":4,"n":"Prinplup","t":["Agua"]},{"i":395,"g":4,"n":"Empoleon","t":["Agua","Acero"]},{"i":396,"g":4,"n":"Starly","t":["Normal","Volador"]},{"i":397,"g":4,"n":"Staravia","t":["Normal","Volador"]},{"i":398,"g":4,"n":"Staraptor","t":["Normal","Volador"]},{"i":399,"g":4,"n":"Bidoof","t":["Normal"]},{"i":400,"g":4,"n":"Bibarel","t":["Normal","Agua"]},{"i":401,"g":4,"n":"Kricketot","t":["Bicho"]},{"i":402,"g":4,"n":"Kricketune","t":["Bicho"]},{"i":403,"g":4,"n":"Shinx","t":["Eléctrico"]},{"i":404,"g":4,"n":"Luxio","t":["Eléctrico"]},{"i":405,"g":4,"n":"Luxray","t":["Eléctrico"]},{"i":406,"g":4,"n":"Budew","t":["Planta","Veneno"]},{"i":407,"g":4,"n":"Roserade","t":["Planta","Veneno"]},{"i":408,"g":4,"n":"Cranidos","t":["Roca"]},{"i":409,"g":4,"n":"Rampardos","t":["Roca"]},{"i":410,"g":4,"n":"Shieldon","t":["Roca","Acero"]},{"i":411,"g":4,"n":"Bastiodon","t":["Roca","Acero"]},{"i":412,"g":4,"n":"Burmy","t":["Bicho"]},{"i":413,"g":4,"n":"Wormadam","t":["Bicho","Planta"]},{"i":414,"g":4,"n":"Mothim","t":["Bicho","Volador"]},{"i":415,"g":4,"n":"Combee","t":["Bicho","Volador"]},{"i":416,"g":4,"n":"Vespiquen","t":["Bicho","Volador"]},{"i":417,"g":4,"n":"Pachirisu","t":["Eléctrico"]},{"i":418,"g":4,"n":"Buizel","t":["Agua"]},{"i":419,"g":4,"n":"Floatzel","t":["Agua"]},{"i":420,"g":4,"n":"Cherubi","t":["Planta"]},{"i":421,"g":4,"n":"Cherrim","t":["Planta"]},{"i":422,"g":4,"n":"Shellos","t":["Agua"]},{"i":423,"g":4,"n":"Gastrodon","t":["Agua","Tierra"]},{"i":424,"g":4,"n":"Ambipom","t":["Normal"]},{"i":425,"g":4,"n":"Drifloon","t":["Fantasma","Volador"]},{"i":426,"g":4,"n":"Drifblim","t":["Fantasma","Volador"]},{"i":427,"g":4,"n":"Buneary","t":["Normal"]},{"i":428,"g":4,"n":"Lopunny","t":["Normal"]},{"i":429,"g":4,"n":"Mismagius","t":["Fantasma"]},{"i":430,"g":4,"n":"Honchkrow","t":["Siniestro","Volador"]},{"i":431,"g":4,"n":"Glameow","t":["Normal"]},{"i":432,"g":4,"n":"Purugly","t":["Normal"]},{"i":433,"g":4,"n":"Chingling","t":["Psíquico"]},{"i":434,"g":4,"n":"Stunky","t":["Veneno","Siniestro"]},{"i":435,"g":4,"n":"Skuntank","t":["Veneno","Siniestro"]},{"i":436,"g":4,"n":"Bronzor","t":["Acero","Psíquico"]},{"i":437,"g":4,"n":"Bronzong","t":["Acero","Psíquico"]},{"i":438,"g":4,"n":"Bonsly","t":["Roca"]},{"i":439,"g":4,"n":"Mime Jr.","t":["Psíquico","Hada"]},{"i":440,"g":4,"n":"Happiny","t":["Normal"]},{"i":441,"g":4,"n":"Chatot","t":["Normal","Volador"]},{"i":442,"g":4,"n":"Spiritomb","t":["Fantasma","Siniestro"]},{"i":443,"g":4,"n":"Gible","t":["Dragón","Tierra"]},{"i":444,"g":4,"n":"Gabite","t":["Dragón","Tierra"]},{"i":445,"g":4,"n":"Garchomp","t":["Dragón","Tierra"]},{"i":446,"g":4,"n":"Munchlax","t":["Normal"]},{"i":447,"g":4,"n":"Riolu","t":["Lucha"]},{"i":448,"g":4,"n":"Lucario","t":["Lucha","Acero"]},{"i":449,"g":4,"n":"Hippopotas","t":["Tierra"]},{"i":450,"g":4,"n":"Hippowdon","t":["Tierra"]},{"i":451,"g":4,"n":"Skorupi","t":["Veneno","Bicho"]},{"i":452,"g":4,"n":"Drapion","t":["Veneno","Siniestro"]},{"i":453,"g":4,"n":"Croagunk","t":["Veneno","Lucha"]},{"i":454,"g":4,"n":"Toxicroak","t":["Veneno","Lucha"]},{"i":455,"g":4,"n":"Carnivine","t":["Planta"]},{"i":456,"g":4,"n":"Finneon","t":["Agua"]},{"i":457,"g":4,"n":"Lumineon","t":["Agua"]},{"i":458,"g":4,"n":"Mantyke","t":["Agua","Volador"]},{"i":459,"g":4,"n":"Snover","t":["Planta","Hielo"]},{"i":460,"g":4,"n":"Abomasnow","t":["Planta","Hielo"]},{"i":461,"g":4,"n":"Weavile","t":["Siniestro","Hielo"]},{"i":462,"g":4,"n":"Magnezone","t":["Eléctrico","Acero"]},{"i":463,"g":4,"n":"Lickilicky","t":["Normal"]},{"i":464,"g":4,"n":"Rhyperior","t":["Tierra","Roca"]},{"i":465,"g":4,"n":"Tangrowth","t":["Planta"]},{"i":466,"g":4,"n":"Electivire","t":["Eléctrico"]},{"i":467,"g":4,"n":"Magmortar","t":["Fuego"]},{"i":468,"g":4,"n":"Togekiss","t":["Hada","Volador"]},{"i":469,"g":4,"n":"Yanmega","t":["Bicho","Volador"]},{"i":470,"g":4,"n":"Leafeon","t":["Planta"]},{"i":471,"g":4,"n":"Glaceon","t":["Hielo"]},{"i":472,"g":4,"n":"Gliscor","t":["Tierra","Volador"]},{"i":473,"g":4,"n":"Mamoswine","t":["Hielo","Tierra"]},{"i":474,"g":4,"n":"Porygon-Z","t":["Normal"]},{"i":475,"g":4,"n":"Gallade","t":["Psíquico","Lucha"]},{"i":476,"g":4,"n":"Probopass","t":["Roca","Acero"]},{"i":477,"g":4,"n":"Dusknoir","t":["Fantasma"]},{"i":478,"g":4,"n":"Froslass","t":["Hielo","Fantasma"]},{"i":479,"g":4,"n":"Rotom","t":["Eléctrico","Fantasma"]},{"i":480,"g":4,"n":"Uxie","t":["Psíquico"]},{"i":481,"g":4,"n":"Mesprit","t":["Psíquico"]},{"i":482,"g":4,"n":"Azelf","t":["Psíquico"]},{"i":483,"g":4,"n":"Dialga","t":["Acero","Dragón"]},{"i":484,"g":4,"n":"Palkia","t":["Agua","Dragón"]},{"i":485,"g":4,"n":"Heatran","t":["Fuego","Acero"]},{"i":486,"g":4,"n":"Regigigas","t":["Normal"]},{"i":487,"g":4,"n":"Giratina","t":["Fantasma","Dragón"]},{"i":488,"g":4,"n":"Cresselia","t":["Psíquico"]},{"i":489,"g":4,"n":"Phione","t":["Agua"]},{"i":490,"g":4,"n":"Manaphy","t":["Agua"]},{"i":491,"g":4,"n":"Darkrai","t":["Siniestro"]},{"i":492,"g":4,"n":"Shaymin","t":["Planta"]},{"i":493,"g":4,"n":"Arceus","t":["Normal"]},{"i":494,"g":5,"n":"Victini","t":["Psíquico","Fuego"]},{"i":495,"g":5,"n":"Snivy","t":["Planta"]},{"i":496,"g":5,"n":"Servine","t":["Planta"]},{"i":497,"g":5,"n":"Serperior","t":["Planta"]},{"i":498,"g":5,"n":"Tepig","t":["Fuego"]},{"i":499,"g":5,"n":"Pignite","t":["Fuego","Lucha"]},{"i":500,"g":5,"n":"Emboar","t":["Fuego","Lucha"]},{"i":501,"g":5,"n":"Oshawott","t":["Agua"]},{"i":502,"g":5,"n":"Dewott","t":["Agua"]},{"i":503,"g":5,"n":"Samurott","t":["Agua"]},{"i":504,"g":5,"n":"Patrat","t":["Normal"]},{"i":505,"g":5,"n":"Watchog","t":["Normal"]},{"i":506,"g":5,"n":"Lillipup","t":["Normal"]},{"i":507,"g":5,"n":"Herdier","t":["Normal"]},{"i":508,"g":5,"n":"Stoutland","t":["Normal"]},{"i":509,"g":5,"n":"Purrloin","t":["Siniestro"]},{"i":510,"g":5,"n":"Liepard","t":["Siniestro"]},{"i":511,"g":5,"n":"Pansage","t":["Planta"]},{"i":512,"g":5,"n":"Simisage","t":["Planta"]},{"i":513,"g":5,"n":"Pansear","t":["Fuego"]},{"i":514,"g":5,"n":"Simisear","t":["Fuego"]},{"i":515,"g":5,"n":"Panpour","t":["Agua"]},{"i":516,"g":5,"n":"Simipour","t":["Agua"]},{"i":517,"g":5,"n":"Munna","t":["Psíquico"]},{"i":518,"g":5,"n":"Musharna","t":["Psíquico"]},{"i":519,"g":5,"n":"Pidove","t":["Normal","Volador"]},{"i":520,"g":5,"n":"Tranquill","t":["Normal","Volador"]},{"i":521,"g":5,"n":"Unfezant","t":["Normal","Volador"]},{"i":522,"g":5,"n":"Blitzle","t":["Eléctrico"]},{"i":523,"g":5,"n":"Zebstrika","t":["Eléctrico"]},{"i":524,"g":5,"n":"Roggenrola","t":["Roca"]},{"i":525,"g":5,"n":"Boldore","t":["Roca"]},{"i":526,"g":5,"n":"Gigalith","t":["Roca"]},{"i":527,"g":5,"n":"Woobat","t":["Psíquico","Volador"]},{"i":528,"g":5,"n":"Swoobat","t":["Psíquico","Volador"]},{"i":529,"g":5,"n":"Drilbur","t":["Tierra"]},{"i":530,"g":5,"n":"Excadrill","t":["Tierra","Acero"]},{"i":531,"g":5,"n":"Audino","t":["Normal"]},{"i":532,"g":5,"n":"Timburr","t":["Lucha"]},{"i":533,"g":5,"n":"Gurdurr","t":["Lucha"]},{"i":534,"g":5,"n":"Conkeldurr","t":["Lucha"]},{"i":535,"g":5,"n":"Tympole","t":["Agua"]},{"i":536,"g":5,"n":"Palpitoad","t":["Agua","Tierra"]},{"i":537,"g":5,"n":"Seismitoad","t":["Agua","Tierra"]},{"i":538,"g":5,"n":"Throh","t":["Lucha"]},{"i":539,"g":5,"n":"Sawk","t":["Lucha"]},{"i":540,"g":5,"n":"Sewaddle","t":["Bicho","Planta"]},{"i":541,"g":5,"n":"Swadloon","t":["Bicho","Planta"]},{"i":542,"g":5,"n":"Leavanny","t":["Bicho","Planta"]},{"i":543,"g":5,"n":"Venipede","t":["Bicho","Veneno"]},{"i":544,"g":5,"n":"Whirlipede","t":["Bicho","Veneno"]},{"i":545,"g":5,"n":"Scolipede","t":["Bicho","Veneno"]},{"i":546,"g":5,"n":"Cottonee","t":["Planta","Hada"]},{"i":547,"g":5,"n":"Whimsicott","t":["Planta","Hada"]},{"i":548,"g":5,"n":"Petilil","t":["Planta"]},{"i":549,"g":5,"n":"Lilligant","t":["Planta"]},{"i":550,"g":5,"n":"Basculin","t":["Agua"]},{"i":551,"g":5,"n":"Sandile","t":["Tierra","Siniestro"]},{"i":552,"g":5,"n":"Krokorok","t":["Tierra","Siniestro"]},{"i":553,"g":5,"n":"Krookodile","t":["Tierra","Siniestro"]},{"i":554,"g":5,"n":"Darumaka","t":["Fuego"]},{"i":555,"g":5,"n":"Darmanitan","t":["Fuego"]},{"i":556,"g":5,"n":"Maractus","t":["Planta"]},{"i":557,"g":5,"n":"Dwebble","t":["Bicho","Roca"]},{"i":558,"g":5,"n":"Crustle","t":["Bicho","Roca"]},{"i":559,"g":5,"n":"Scraggy","t":["Siniestro","Lucha"]},{"i":560,"g":5,"n":"Scrafty","t":["Siniestro","Lucha"]},{"i":561,"g":5,"n":"Sigilyph","t":["Psíquico","Volador"]},{"i":562,"g":5,"n":"Yamask","t":["Fantasma"]},{"i":563,"g":5,"n":"Cofagrigus","t":["Fantasma"]},{"i":564,"g":5,"n":"Tirtouga","t":["Agua","Roca"]},{"i":565,"g":5,"n":"Carracosta","t":["Agua","Roca"]},{"i":566,"g":5,"n":"Archen","t":["Roca","Volador"]},{"i":567,"g":5,"n":"Archeops","t":["Roca","Volador"]},{"i":568,"g":5,"n":"Trubbish","t":["Veneno"]},{"i":569,"g":5,"n":"Garbodor","t":["Veneno"]},{"i":570,"g":5,"n":"Zorua","t":["Siniestro"]},{"i":571,"g":5,"n":"Zoroark","t":["Siniestro"]},{"i":572,"g":5,"n":"Minccino","t":["Normal"]},{"i":573,"g":5,"n":"Cinccino","t":["Normal"]},{"i":574,"g":5,"n":"Gothita","t":["Psíquico"]},{"i":575,"g":5,"n":"Gothorita","t":["Psíquico"]},{"i":576,"g":5,"n":"Gothitelle","t":["Psíquico"]},{"i":577,"g":5,"n":"Solosis","t":["Psíquico"]},{"i":578,"g":5,"n":"Duosion","t":["Psíquico"]},{"i":579,"g":5,"n":"Reuniclus","t":["Psíquico"]},{"i":580,"g":5,"n":"Ducklett","t":["Agua","Volador"]},{"i":581,"g":5,"n":"Swanna","t":["Agua","Volador"]},{"i":582,"g":5,"n":"Vanillite","t":["Hielo"]},{"i":583,"g":5,"n":"Vanillish","t":["Hielo"]},{"i":584,"g":5,"n":"Vanilluxe","t":["Hielo"]},{"i":585,"g":5,"n":"Deerling","t":["Normal","Planta"]},{"i":586,"g":5,"n":"Sawsbuck","t":["Normal","Planta"]},{"i":587,"g":5,"n":"Emolga","t":["Eléctrico","Volador"]},{"i":588,"g":5,"n":"Karrablast","t":["Bicho"]},{"i":589,"g":5,"n":"Escavalier","t":["Bicho","Acero"]},{"i":590,"g":5,"n":"Foongus","t":["Planta","Veneno"]},{"i":591,"g":5,"n":"Amoonguss","t":["Planta","Veneno"]},{"i":592,"g":5,"n":"Frillish","t":["Agua","Fantasma"]},{"i":593,"g":5,"n":"Jellicent","t":["Agua","Fantasma"]},{"i":594,"g":5,"n":"Alomomola","t":["Agua"]},{"i":595,"g":5,"n":"Joltik","t":["Bicho","Eléctrico"]},{"i":596,"g":5,"n":"Galvantula","t":["Bicho","Eléctrico"]},{"i":597,"g":5,"n":"Ferroseed","t":["Planta","Acero"]},{"i":598,"g":5,"n":"Ferrothorn","t":["Planta","Acero"]},{"i":599,"g":5,"n":"Klink","t":["Acero"]},{"i":600,"g":5,"n":"Klang","t":["Acero"]},{"i":601,"g":5,"n":"Klinklang","t":["Acero"]},{"i":602,"g":5,"n":"Tynamo","t":["Eléctrico"]},{"i":603,"g":5,"n":"Eelektrik","t":["Eléctrico"]},{"i":604,"g":5,"n":"Eelektross","t":["Eléctrico"]},{"i":605,"g":5,"n":"Elgyem","t":["Psíquico"]},{"i":606,"g":5,"n":"Beheeyem","t":["Psíquico"]},{"i":607,"g":5,"n":"Litwick","t":["Fantasma","Fuego"]},{"i":608,"g":5,"n":"Lampent","t":["Fantasma","Fuego"]},{"i":609,"g":5,"n":"Chandelure","t":["Fantasma","Fuego"]},{"i":610,"g":5,"n":"Axew","t":["Dragón"]},{"i":611,"g":5,"n":"Fraxure","t":["Dragón"]},{"i":612,"g":5,"n":"Haxorus","t":["Dragón"]},{"i":613,"g":5,"n":"Cubchoo","t":["Hielo"]},{"i":614,"g":5,"n":"Beartic","t":["Hielo"]},{"i":615,"g":5,"n":"Cryogonal","t":["Hielo"]},{"i":616,"g":5,"n":"Shelmet","t":["Bicho"]},{"i":617,"g":5,"n":"Accelgor","t":["Bicho"]},{"i":618,"g":5,"n":"Stunfisk","t":["Tierra","Eléctrico"]},{"i":619,"g":5,"n":"Mienfoo","t":["Lucha"]},{"i":620,"g":5,"n":"Mienshao","t":["Lucha"]},{"i":621,"g":5,"n":"Druddigon","t":["Dragón"]},{"i":622,"g":5,"n":"Golett","t":["Tierra","Fantasma"]},{"i":623,"g":5,"n":"Golurk","t":["Tierra","Fantasma"]},{"i":624,"g":5,"n":"Pawniard","t":["Siniestro","Acero"]},{"i":625,"g":5,"n":"Bisharp","t":["Siniestro","Acero"]},{"i":626,"g":5,"n":"Bouffalant","t":["Normal"]},{"i":627,"g":5,"n":"Rufflet","t":["Normal","Volador"]},{"i":628,"g":5,"n":"Braviary","t":["Normal","Volador"]},{"i":629,"g":5,"n":"Vullaby","t":["Siniestro","Volador"]},{"i":630,"g":5,"n":"Mandibuzz","t":["Siniestro","Volador"]},{"i":631,"g":5,"n":"Heatmor","t":["Fuego"]},{"i":632,"g":5,"n":"Durant","t":["Bicho","Acero"]},{"i":633,"g":5,"n":"Deino","t":["Siniestro","Dragón"]},{"i":634,"g":5,"n":"Zweilous","t":["Siniestro","Dragón"]},{"i":635,"g":5,"n":"Hydreigon","t":["Siniestro","Dragón"]},{"i":636,"g":5,"n":"Larvesta","t":["Bicho","Fuego"]},{"i":637,"g":5,"n":"Volcarona","t":["Bicho","Fuego"]},{"i":638,"g":5,"n":"Cobalion","t":["Acero","Lucha"]},{"i":639,"g":5,"n":"Terrakion","t":["Roca","Lucha"]},{"i":640,"g":5,"n":"Virizion","t":["Planta","Lucha"]},{"i":641,"g":5,"n":"Tornadus","t":["Volador"]},{"i":642,"g":5,"n":"Thundurus","t":["Eléctrico","Volador"]},{"i":643,"g":5,"n":"Reshiram","t":["Dragón","Fuego"]},{"i":644,"g":5,"n":"Zekrom","t":["Dragón","Eléctrico"]},{"i":645,"g":5,"n":"Landorus","t":["Tierra","Volador"]},{"i":646,"g":5,"n":"Kyurem","t":["Dragón","Hielo"]},{"i":647,"g":5,"n":"Keldeo","t":["Agua","Lucha"]},{"i":648,"g":5,"n":"Meloetta","t":["Normal","Psíquico"]},{"i":649,"g":5,"n":"Genesect","t":["Bicho","Acero"]},{"i":650,"g":6,"n":"Chespin","t":["Planta"]},{"i":651,"g":6,"n":"Quilladin","t":["Planta"]},{"i":652,"g":6,"n":"Chesnaught","t":["Planta","Lucha"]},{"i":653,"g":6,"n":"Fennekin","t":["Fuego"]},{"i":654,"g":6,"n":"Braixen","t":["Fuego"]},{"i":655,"g":6,"n":"Delphox","t":["Fuego","Psíquico"]},{"i":656,"g":6,"n":"Froakie","t":["Agua"]},{"i":657,"g":6,"n":"Frogadier","t":["Agua"]},{"i":658,"g":6,"n":"Greninja","t":["Agua","Siniestro"]},{"i":659,"g":6,"n":"Bunnelby","t":["Normal"]},{"i":660,"g":6,"n":"Diggersby","t":["Normal","Tierra"]},{"i":661,"g":6,"n":"Fletchling","t":["Normal","Volador"]},{"i":662,"g":6,"n":"Fletchinder","t":["Fuego","Volador"]},{"i":663,"g":6,"n":"Talonflame","t":["Fuego","Volador"]},{"i":664,"g":6,"n":"Scatterbug","t":["Bicho"]},{"i":665,"g":6,"n":"Spewpa","t":["Bicho"]},{"i":666,"g":6,"n":"Vivillon","t":["Bicho","Volador"]},{"i":667,"g":6,"n":"Litleo","t":["Fuego","Normal"]},{"i":668,"g":6,"n":"Pyroar","t":["Fuego","Normal"]},{"i":669,"g":6,"n":"Flabébé","t":["Hada"]},{"i":670,"g":6,"n":"Floette","t":["Hada"]},{"i":671,"g":6,"n":"Florges","t":["Hada"]},{"i":672,"g":6,"n":"Skiddo","t":["Planta"]},{"i":673,"g":6,"n":"Gogoat","t":["Planta"]},{"i":674,"g":6,"n":"Pancham","t":["Lucha"]},{"i":675,"g":6,"n":"Pangoro","t":["Lucha","Siniestro"]},{"i":676,"g":6,"n":"Furfrou","t":["Normal"]},{"i":677,"g":6,"n":"Espurr","t":["Psíquico"]},{"i":678,"g":6,"n":"Meowstic","t":["Psíquico"]},{"i":679,"g":6,"n":"Honedge","t":["Acero","Fantasma"]},{"i":680,"g":6,"n":"Doublade","t":["Acero","Fantasma"]},{"i":681,"g":6,"n":"Aegislash","t":["Acero","Fantasma"]},{"i":682,"g":6,"n":"Spritzee","t":["Hada"]},{"i":683,"g":6,"n":"Aromatisse","t":["Hada"]},{"i":684,"g":6,"n":"Swirlix","t":["Hada"]},{"i":685,"g":6,"n":"Slurpuff","t":["Hada"]},{"i":686,"g":6,"n":"Inkay","t":["Siniestro","Psíquico"]},{"i":687,"g":6,"n":"Malamar","t":["Siniestro","Psíquico"]},{"i":688,"g":6,"n":"Binacle","t":["Roca","Agua"]},{"i":689,"g":6,"n":"Barbaracle","t":["Roca","Agua"]},{"i":690,"g":6,"n":"Skrelp","t":["Veneno","Agua"]},{"i":691,"g":6,"n":"Dragalge","t":["Veneno","Dragón"]},{"i":692,"g":6,"n":"Clauncher","t":["Agua"]},{"i":693,"g":6,"n":"Clawitzer","t":["Agua"]},{"i":694,"g":6,"n":"Helioptile","t":["Eléctrico","Normal"]},{"i":695,"g":6,"n":"Heliolisk","t":["Eléctrico","Normal"]},{"i":696,"g":6,"n":"Tyrunt","t":["Roca","Dragón"]},{"i":697,"g":6,"n":"Tyrantrum","t":["Roca","Dragón"]},{"i":698,"g":6,"n":"Amaura","t":["Roca","Hielo"]},{"i":699,"g":6,"n":"Aurorus","t":["Roca","Hielo"]},{"i":700,"g":6,"n":"Sylveon","t":["Hada"]},{"i":701,"g":6,"n":"Hawlucha","t":["Lucha","Volador"]},{"i":702,"g":6,"n":"Dedenne","t":["Eléctrico","Hada"]},{"i":703,"g":6,"n":"Carbink","t":["Roca","Hada"]},{"i":704,"g":6,"n":"Goomy","t":["Dragón"]},{"i":705,"g":6,"n":"Sliggoo","t":["Dragón"]},{"i":706,"g":6,"n":"Goodra","t":["Dragón"]},{"i":707,"g":6,"n":"Klefki","t":["Acero","Hada"]},{"i":708,"g":6,"n":"Phantump","t":["Fantasma","Planta"]},{"i":709,"g":6,"n":"Trevenant","t":["Fantasma","Planta"]},{"i":710,"g":6,"n":"Pumpkaboo","t":["Fantasma","Planta"]},{"i":711,"g":6,"n":"Gourgeist","t":["Fantasma","Planta"]},{"i":712,"g":6,"n":"Bergmite","t":["Hielo"]},{"i":713,"g":6,"n":"Avalugg","t":["Hielo"]},{"i":714,"g":6,"n":"Noibat","t":["Volador","Dragón"]},{"i":715,"g":6,"n":"Noivern","t":["Volador","Dragón"]},{"i":716,"g":6,"n":"Xerneas","t":["Hada"]},{"i":717,"g":6,"n":"Yveltal","t":["Siniestro","Volador"]},{"i":718,"g":6,"n":"Zygarde","t":["Dragón","Tierra"]},{"i":719,"g":6,"n":"Diancie","t":["Roca","Hada"]},{"i":720,"g":6,"n":"Hoopa","t":["Psíquico","Fantasma"]},{"i":721,"g":6,"n":"Volcanion","t":["Fuego","Agua"]},{"i":722,"g":7,"n":"Rowlet","t":["Planta","Volador"]},{"i":723,"g":7,"n":"Dartrix","t":["Planta","Volador"]},{"i":724,"g":7,"n":"Decidueye","t":["Planta","Fantasma"]},{"i":725,"g":7,"n":"Litten","t":["Fuego"]},{"i":726,"g":7,"n":"Torracat","t":["Fuego"]},{"i":727,"g":7,"n":"Incineroar","t":["Fuego","Siniestro"]},{"i":728,"g":7,"n":"Popplio","t":["Agua"]},{"i":729,"g":7,"n":"Brionne","t":["Agua"]},{"i":730,"g":7,"n":"Primarina","t":["Agua","Hada"]},{"i":731,"g":7,"n":"Pikipek","t":["Normal","Volador"]},{"i":732,"g":7,"n":"Trumbeak","t":["Normal","Volador"]},{"i":733,"g":7,"n":"Toucannon","t":["Normal","Volador"]},{"i":734,"g":7,"n":"Yungoos","t":["Normal"]},{"i":735,"g":7,"n":"Gumshoos","t":["Normal"]},{"i":736,"g":7,"n":"Grubbin","t":["Bicho"]},{"i":737,"g":7,"n":"Charjabug","t":["Bicho","Eléctrico"]},{"i":738,"g":7,"n":"Vikavolt","t":["Bicho","Eléctrico"]},{"i":739,"g":7,"n":"Crabrawler","t":["Lucha"]},{"i":740,"g":7,"n":"Crabominable","t":["Lucha","Hielo"]},{"i":741,"g":7,"n":"Oricorio","t":["Fuego","Volador"]},{"i":742,"g":7,"n":"Cutiefly","t":["Bicho","Hada"]},{"i":743,"g":7,"n":"Ribombee","t":["Bicho","Hada"]},{"i":744,"g":7,"n":"Rockruff","t":["Roca"]},{"i":745,"g":7,"n":"Lycanroc","t":["Roca"]},{"i":746,"g":7,"n":"Wishiwashi","t":["Agua"]},{"i":747,"g":7,"n":"Mareanie","t":["Veneno","Agua"]},{"i":748,"g":7,"n":"Toxapex","t":["Veneno","Agua"]},{"i":749,"g":7,"n":"Mudbray","t":["Tierra"]},{"i":750,"g":7,"n":"Mudsdale","t":["Tierra"]},{"i":751,"g":7,"n":"Dewpider","t":["Agua","Bicho"]},{"i":752,"g":7,"n":"Araquanid","t":["Agua","Bicho"]},{"i":753,"g":7,"n":"Fomantis","t":["Planta"]},{"i":754,"g":7,"n":"Lurantis","t":["Planta"]},{"i":755,"g":7,"n":"Morelull","t":["Planta","Hada"]},{"i":756,"g":7,"n":"Shiinotic","t":["Planta","Hada"]},{"i":757,"g":7,"n":"Salandit","t":["Veneno","Fuego"]},{"i":758,"g":7,"n":"Salazzle","t":["Veneno","Fuego"]},{"i":759,"g":7,"n":"Stufful","t":["Normal","Lucha"]},{"i":760,"g":7,"n":"Bewear","t":["Normal","Lucha"]},{"i":761,"g":7,"n":"Bounsweet","t":["Planta"]},{"i":762,"g":7,"n":"Steenee","t":["Planta"]},{"i":763,"g":7,"n":"Tsareena","t":["Planta"]},{"i":764,"g":7,"n":"Comfey","t":["Hada"]},{"i":765,"g":7,"n":"Oranguru","t":["Normal","Psíquico"]},{"i":766,"g":7,"n":"Passimian","t":["Lucha"]},{"i":767,"g":7,"n":"Wimpod","t":["Bicho","Agua"]},{"i":768,"g":7,"n":"Golisopod","t":["Bicho","Agua"]},{"i":769,"g":7,"n":"Sandygast","t":["Fantasma","Tierra"]},{"i":770,"g":7,"n":"Palossand","t":["Fantasma","Tierra"]},{"i":771,"g":7,"n":"Pyukumuku","t":["Agua"]},{"i":772,"g":7,"n":"Código Cero","t":["Normal"]},{"i":773,"g":7,"n":"Silvally","t":["Normal"]},{"i":774,"g":7,"n":"Minior","t":["Roca","Volador"]},{"i":775,"g":7,"n":"Komala","t":["Normal"]},{"i":776,"g":7,"n":"Turtonator","t":["Fuego","Dragón"]},{"i":777,"g":7,"n":"Togedemaru","t":["Eléctrico","Acero"]},{"i":778,"g":7,"n":"Mimikyu","t":["Fantasma","Hada"]},{"i":779,"g":7,"n":"Bruxish","t":["Agua","Psíquico"]},{"i":780,"g":7,"n":"Drampa","t":["Normal","Dragón"]},{"i":781,"g":7,"n":"Dhelmise","t":["Fantasma","Planta"]},{"i":782,"g":7,"n":"Jangmo-o","t":["Dragón"]},{"i":783,"g":7,"n":"Hakamo-o","t":["Dragón","Lucha"]},{"i":784,"g":7,"n":"Kommo-o","t":["Dragón","Lucha"]},{"i":785,"g":7,"n":"Tapu Koko","t":["Eléctrico","Hada"]},{"i":786,"g":7,"n":"Tapu Lele","t":["Psíquico","Hada"]},{"i":787,"g":7,"n":"Tapu Bulu","t":["Planta","Hada"]},{"i":788,"g":7,"n":"Tapu Fini","t":["Agua","Hada"]},{"i":789,"g":7,"n":"Cosmog","t":["Psíquico"]},{"i":790,"g":7,"n":"Cosmoem","t":["Psíquico"]},{"i":791,"g":7,"n":"Solgaleo","t":["Psíquico","Acero"]},{"i":792,"g":7,"n":"Lunala","t":["Psíquico","Fantasma"]},{"i":793,"g":7,"n":"Nihilego","t":["Roca","Veneno"]},{"i":794,"g":7,"n":"Buzzwole","t":["Bicho","Lucha"]},{"i":795,"g":7,"n":"Pheromosa","t":["Bicho","Lucha"]},{"i":796,"g":7,"n":"Xurkitree","t":["Eléctrico"]},{"i":797,"g":7,"n":"Celesteela","t":["Acero","Volador"]},{"i":798,"g":7,"n":"Kartana","t":["Planta","Acero"]},{"i":799,"g":7,"n":"Guzzlord","t":["Siniestro","Dragón"]},{"i":800,"g":7,"n":"Necrozma","t":["Psíquico"]},{"i":801,"g":7,"n":"Magearna","t":["Acero","Hada"]},{"i":802,"g":7,"n":"Marshadow","t":["Lucha","Fantasma"]},{"i":803,"g":7,"n":"Poipole","t":["Veneno"]},{"i":804,"g":7,"n":"Naganadel","t":["Veneno","Dragón"]},{"i":805,"g":7,"n":"Stakataka","t":["Roca","Acero"]},{"i":806,"g":7,"n":"Blacephalon","t":["Fuego","Fantasma"]},{"i":807,"g":7,"n":"Zeraora","t":["Eléctrico"]},{"i":808,"g":7,"n":"Meltan","t":["Acero"]},{"i":809,"g":7,"n":"Melmetal","t":["Acero"]},{"i":810,"g":8,"n":"Grookey","t":["Planta"]},{"i":811,"g":8,"n":"Thwackey","t":["Planta"]},{"i":812,"g":8,"n":"Rillaboom","t":["Planta"]},{"i":813,"g":8,"n":"Scorbunny","t":["Fuego"]},{"i":814,"g":8,"n":"Raboot","t":["Fuego"]},{"i":815,"g":8,"n":"Cinderace","t":["Fuego"]},{"i":816,"g":8,"n":"Sobble","t":["Agua"]},{"i":817,"g":8,"n":"Drizzile","t":["Agua"]},{"i":818,"g":8,"n":"Inteleon","t":["Agua"]},{"i":819,"g":8,"n":"Skwovet","t":["Normal"]},{"i":820,"g":8,"n":"Greedent","t":["Normal"]},{"i":821,"g":8,"n":"Rookidee","t":["Volador"]},{"i":822,"g":8,"n":"Corvisquire","t":["Volador"]},{"i":823,"g":8,"n":"Corviknight","t":["Volador","Acero"]},{"i":824,"g":8,"n":"Blipbug","t":["Bicho"]},{"i":825,"g":8,"n":"Dottler","t":["Bicho","Psíquico"]},{"i":826,"g":8,"n":"Orbeetle","t":["Bicho","Psíquico"]},{"i":827,"g":8,"n":"Nickit","t":["Siniestro"]},{"i":828,"g":8,"n":"Thievul","t":["Siniestro"]},{"i":829,"g":8,"n":"Gossifleur","t":["Planta"]},{"i":830,"g":8,"n":"Eldegoss","t":["Planta"]},{"i":831,"g":8,"n":"Wooloo","t":["Normal"]},{"i":832,"g":8,"n":"Dubwool","t":["Normal"]},{"i":833,"g":8,"n":"Chewtle","t":["Agua"]},{"i":834,"g":8,"n":"Drednaw","t":["Agua","Roca"]},{"i":835,"g":8,"n":"Yamper","t":["Eléctrico"]},{"i":836,"g":8,"n":"Boltund","t":["Eléctrico"]},{"i":837,"g":8,"n":"Rolycoly","t":["Roca"]},{"i":838,"g":8,"n":"Carkol","t":["Roca","Fuego"]},{"i":839,"g":8,"n":"Coalossal","t":["Roca","Fuego"]},{"i":840,"g":8,"n":"Applin","t":["Planta","Dragón"]},{"i":841,"g":8,"n":"Flapple","t":["Planta","Dragón"]},{"i":842,"g":8,"n":"Appletun","t":["Planta","Dragón"]},{"i":843,"g":8,"n":"Silicobra","t":["Tierra"]},{"i":844,"g":8,"n":"Sandaconda","t":["Tierra"]},{"i":845,"g":8,"n":"Cramorant","t":["Volador","Agua"]},{"i":846,"g":8,"n":"Arrokuda","t":["Agua"]},{"i":847,"g":8,"n":"Barraskewda","t":["Agua"]},{"i":848,"g":8,"n":"Toxel","t":["Eléctrico","Veneno"]},{"i":849,"g":8,"n":"Toxtricity","t":["Eléctrico","Veneno"]},{"i":850,"g":8,"n":"Sizzlipede","t":["Fuego","Bicho"]},{"i":851,"g":8,"n":"Centiskorch","t":["Fuego","Bicho"]},{"i":852,"g":8,"n":"Clobbopus","t":["Lucha"]},{"i":853,"g":8,"n":"Grapploct","t":["Lucha"]},{"i":854,"g":8,"n":"Sinistea","t":["Fantasma"]},{"i":855,"g":8,"n":"Polteageist","t":["Fantasma"]},{"i":856,"g":8,"n":"Hatenna","t":["Psíquico"]},{"i":857,"g":8,"n":"Hattrem","t":["Psíquico"]},{"i":858,"g":8,"n":"Hatterene","t":["Psíquico","Hada"]},{"i":859,"g":8,"n":"Impidimp","t":["Siniestro","Hada"]},{"i":860,"g":8,"n":"Morgrem","t":["Siniestro","Hada"]},{"i":861,"g":8,"n":"Grimmsnarl","t":["Siniestro","Hada"]},{"i":862,"g":8,"n":"Obstagoon","t":["Siniestro","Normal"]},{"i":863,"g":8,"n":"Perrserker","t":["Acero"]},{"i":864,"g":8,"n":"Cursola","t":["Fantasma"]},{"i":865,"g":8,"n":"Sirfetch’d","t":["Lucha"]},{"i":866,"g":8,"n":"Mr. Rime","t":["Hielo","Psíquico"]},{"i":867,"g":8,"n":"Runerigus","t":["Tierra","Fantasma"]},{"i":868,"g":8,"n":"Milcery","t":["Hada"]},{"i":869,"g":8,"n":"Alcremie","t":["Hada"]},{"i":870,"g":8,"n":"Falinks","t":["Lucha"]},{"i":871,"g":8,"n":"Pincurchin","t":["Eléctrico"]},{"i":872,"g":8,"n":"Snom","t":["Hielo","Bicho"]},{"i":873,"g":8,"n":"Frosmoth","t":["Hielo","Bicho"]},{"i":874,"g":8,"n":"Stonjourner","t":["Roca"]},{"i":875,"g":8,"n":"Eiscue","t":["Hielo"]},{"i":876,"g":8,"n":"Indeedee","t":["Psíquico","Normal"]},{"i":877,"g":8,"n":"Morpeko","t":["Eléctrico","Siniestro"]},{"i":878,"g":8,"n":"Cufant","t":["Acero"]},{"i":879,"g":8,"n":"Copperajah","t":["Acero"]},{"i":880,"g":8,"n":"Dracozolt","t":["Eléctrico","Dragón"]},{"i":881,"g":8,"n":"Arctozolt","t":["Eléctrico","Hielo"]},{"i":882,"g":8,"n":"Dracovish","t":["Agua","Dragón"]},{"i":883,"g":8,"n":"Arctovish","t":["Agua","Hielo"]},{"i":884,"g":8,"n":"Duraludon","t":["Acero","Dragón"]},{"i":885,"g":8,"n":"Dreepy","t":["Dragón","Fantasma"]},{"i":886,"g":8,"n":"Drakloak","t":["Dragón","Fantasma"]},{"i":887,"g":8,"n":"Dragapult","t":["Dragón","Fantasma"]},{"i":888,"g":8,"n":"Zacian","t":["Hada"]},{"i":889,"g":8,"n":"Zamazenta","t":["Lucha"]},{"i":890,"g":8,"n":"Eternatus","t":["Veneno","Dragón"]},{"i":891,"g":8,"n":"Kubfu","t":["Lucha"]},{"i":892,"g":8,"n":"Urshifu","t":["Lucha","Siniestro"]},{"i":893,"g":8,"n":"Zarude","t":["Siniestro","Planta"]},{"i":894,"g":8,"n":"Regieleki","t":["Eléctrico"]},{"i":895,"g":8,"n":"Regidrago","t":["Dragón"]},{"i":896,"g":8,"n":"Glastrier","t":["Hielo"]},{"i":897,"g":8,"n":"Spectrier","t":["Fantasma"]},{"i":898,"g":8,"n":"Calyrex","t":["Psíquico","Planta"]},{"i":899,"g":8,"n":"Wyrdeer","t":["Normal","Psíquico"]},{"i":900,"g":8,"n":"Kleavor","t":["Bicho","Roca"]},{"i":901,"g":8,"n":"Ursaluna","t":["Tierra","Normal"]},{"i":902,"g":8,"n":"Basculegion","t":["Agua","Fantasma"]},{"i":903,"g":8,"n":"Sneasler","t":["Lucha","Veneno"]},{"i":904,"g":8,"n":"Overqwil","t":["Siniestro","Veneno"]},{"i":905,"g":8,"n":"Enamorus","t":["Hada","Volador"]},{"i":906,"g":9,"n":"Sprigatito","t":["Planta"]},{"i":907,"g":9,"n":"Floragato","t":["Planta"]},{"i":908,"g":9,"n":"Meowscarada","t":["Planta","Siniestro"]},{"i":909,"g":9,"n":"Fuecoco","t":["Fuego"]},{"i":910,"g":9,"n":"Crocalor","t":["Fuego"]},{"i":911,"g":9,"n":"Skeledirge","t":["Fuego","Fantasma"]},{"i":912,"g":9,"n":"Quaxly","t":["Agua"]},{"i":913,"g":9,"n":"Quaxwell","t":["Agua"]},{"i":914,"g":9,"n":"Quaquaval","t":["Agua","Lucha"]},{"i":915,"g":9,"n":"Lechonk","t":["Normal"]},{"i":916,"g":9,"n":"Oinkologne","t":["Normal"]},{"i":917,"g":9,"n":"Tarountula","t":["Bicho"]},{"i":918,"g":9,"n":"Spidops","t":["Bicho"]},{"i":919,"g":9,"n":"Nymble","t":["Bicho"]},{"i":920,"g":9,"n":"Lokix","t":["Bicho","Siniestro"]},{"i":921,"g":9,"n":"Pawmi","t":["Eléctrico"]},{"i":922,"g":9,"n":"Pawmo","t":["Eléctrico","Lucha"]},{"i":923,"g":9,"n":"Pawmot","t":["Eléctrico","Lucha"]},{"i":924,"g":9,"n":"Tandemaus","t":["Normal"]},{"i":925,"g":9,"n":"Maushold","t":["Normal"]},{"i":926,"g":9,"n":"Fidough","t":["Hada"]},{"i":927,"g":9,"n":"Dachsbun","t":["Hada"]},{"i":928,"g":9,"n":"Smoliv","t":["Planta","Normal"]},{"i":929,"g":9,"n":"Dolliv","t":["Planta","Normal"]},{"i":930,"g":9,"n":"Arboliva","t":["Planta","Normal"]},{"i":931,"g":9,"n":"Squawkabilly","t":["Normal","Volador"]},{"i":932,"g":9,"n":"Nacli","t":["Roca"]},{"i":933,"g":9,"n":"Naclstack","t":["Roca"]},{"i":934,"g":9,"n":"Garganacl","t":["Roca"]},{"i":935,"g":9,"n":"Charcadet","t":["Fuego"]},{"i":936,"g":9,"n":"Armarouge","t":["Fuego","Psíquico"]},{"i":937,"g":9,"n":"Ceruledge","t":["Fuego","Fantasma"]},{"i":938,"g":9,"n":"Tadbulb","t":["Eléctrico"]},{"i":939,"g":9,"n":"Bellibolt","t":["Eléctrico"]},{"i":940,"g":9,"n":"Wattrel","t":["Eléctrico","Volador"]},{"i":941,"g":9,"n":"Kilowattrel","t":["Eléctrico","Volador"]},{"i":942,"g":9,"n":"Maschiff","t":["Siniestro"]},{"i":943,"g":9,"n":"Mabosstiff","t":["Siniestro"]},{"i":944,"g":9,"n":"Shroodle","t":["Veneno","Normal"]},{"i":945,"g":9,"n":"Grafaiai","t":["Veneno","Normal"]},{"i":946,"g":9,"n":"Bramblin","t":["Planta","Fantasma"]},{"i":947,"g":9,"n":"Brambleghast","t":["Planta","Fantasma"]},{"i":948,"g":9,"n":"Toedscool","t":["Tierra","Planta"]},{"i":949,"g":9,"n":"Toedscruel","t":["Tierra","Planta"]},{"i":950,"g":9,"n":"Klawf","t":["Roca"]},{"i":951,"g":9,"n":"Capsakid","t":["Planta"]},{"i":952,"g":9,"n":"Scovillain","t":["Planta","Fuego"]},{"i":953,"g":9,"n":"Rellor","t":["Bicho"]},{"i":954,"g":9,"n":"Rabsca","t":["Bicho","Psíquico"]},{"i":955,"g":9,"n":"Flittle","t":["Psíquico"]},{"i":956,"g":9,"n":"Espathra","t":["Psíquico"]},{"i":957,"g":9,"n":"Tinkatink","t":["Hada","Acero"]},{"i":958,"g":9,"n":"Tinkatuff","t":["Hada","Acero"]},{"i":959,"g":9,"n":"Tinkaton","t":["Hada","Acero"]},{"i":960,"g":9,"n":"Wiglett","t":["Agua"]},{"i":961,"g":9,"n":"Wugtrio","t":["Agua"]},{"i":962,"g":9,"n":"Bombirdier","t":["Volador","Siniestro"]},{"i":963,"g":9,"n":"Finizen","t":["Agua"]},{"i":964,"g":9,"n":"Palafin","t":["Agua"]},{"i":965,"g":9,"n":"Varoom","t":["Acero","Veneno"]},{"i":966,"g":9,"n":"Revavroom","t":["Acero","Veneno"]},{"i":967,"g":9,"n":"Cyclizar","t":["Dragón","Normal"]},{"i":968,"g":9,"n":"Orthworm","t":["Acero"]},{"i":969,"g":9,"n":"Glimmet","t":["Roca","Veneno"]},{"i":970,"g":9,"n":"Glimmora","t":["Roca","Veneno"]},{"i":971,"g":9,"n":"Greavard","t":["Fantasma"]},{"i":972,"g":9,"n":"Houndstone","t":["Fantasma"]},{"i":973,"g":9,"n":"Flamigo","t":["Volador","Lucha"]},{"i":974,"g":9,"n":"Cetoddle","t":["Hielo"]},{"i":975,"g":9,"n":"Cetitan","t":["Hielo"]},{"i":976,"g":9,"n":"Veluza","t":["Agua","Psíquico"]},{"i":977,"g":9,"n":"Dondozo","t":["Agua"]},{"i":978,"g":9,"n":"Tatsugiri","t":["Dragón","Agua"]},{"i":979,"g":9,"n":"Annihilape","t":["Lucha","Fantasma"]},{"i":980,"g":9,"n":"Clodsire","t":["Veneno","Tierra"]},{"i":981,"g":9,"n":"Farigiraf","t":["Normal","Psíquico"]},{"i":982,"g":9,"n":"Dudunsparce","t":["Normal"]},{"i":983,"g":9,"n":"Kingambit","t":["Siniestro","Acero"]},{"i":984,"g":9,"n":"Colmilargo","t":["Tierra","Lucha"]},{"i":985,"g":9,"n":"Colagrito","t":["Hada","Psíquico"]},{"i":986,"g":9,"n":"Furioseta","t":["Planta","Siniestro"]},{"i":987,"g":9,"n":"Melenaleteo","t":["Fantasma","Hada"]},{"i":988,"g":9,"n":"Reptalada","t":["Bicho","Lucha"]},{"i":989,"g":9,"n":"Pelarena","t":["Eléctrico","Tierra"]},{"i":990,"g":9,"n":"Ferrodada","t":["Tierra","Acero"]},{"i":991,"g":9,"n":"Ferrosaco","t":["Hielo","Agua"]},{"i":992,"g":9,"n":"Ferropalmas","t":["Lucha","Eléctrico"]},{"i":993,"g":9,"n":"Ferrocuello","t":["Siniestro","Volador"]},{"i":994,"g":9,"n":"Ferropolilla","t":["Fuego","Veneno"]},{"i":995,"g":9,"n":"Ferropúas","t":["Roca","Eléctrico"]},{"i":996,"g":9,"n":"Frigibax","t":["Dragón","Hielo"]},{"i":997,"g":9,"n":"Arctibax","t":["Dragón","Hielo"]},{"i":998,"g":9,"n":"Baxcalibur","t":["Dragón","Hielo"]},{"i":999,"g":9,"n":"Gimmighoul","t":["Fantasma"]},{"i":1000,"g":9,"n":"Gholdengo","t":["Acero","Fantasma"]},{"i":1001,"g":9,"n":"Wo-Chien","t":["Siniestro","Planta"]},{"i":1002,"g":9,"n":"Chien-Pao","t":["Siniestro","Hielo"]},{"i":1003,"g":9,"n":"Ting-Lu","t":["Siniestro","Tierra"]},{"i":1004,"g":9,"n":"Chi-Yu","t":["Siniestro","Fuego"]},{"i":1005,"g":9,"n":"Bramaluna","t":["Dragón","Siniestro"]},{"i":1006,"g":9,"n":"Ferropaladín","t":["Hada","Lucha"]},{"i":1007,"g":9,"n":"Koraidon","t":["Lucha","Dragón"]},{"i":1008,"g":9,"n":"Miraidon","t":["Eléctrico","Dragón"]},{"i":1009,"g":9,"n":"Ondulagua","t":["Agua","Dragón"]},{"i":1010,"g":9,"n":"Ferroverdor","t":["Planta","Psíquico"]},{"i":1011,"g":9,"n":"Dipplin","t":["Planta","Dragón"]},{"i":1012,"g":9,"n":"Poltchageist","t":["Planta","Fantasma"]},{"i":1013,"g":9,"n":"Sinistcha","t":["Planta","Fantasma"]},{"i":1014,"g":9,"n":"Okidogi","t":["Veneno","Lucha"]},{"i":1015,"g":9,"n":"Munkidori","t":["Veneno","Psíquico"]},{"i":1016,"g":9,"n":"Fezandipiti","t":["Veneno","Hada"]},{"i":1017,"g":9,"n":"Ogerpon","t":["Planta"]},{"i":1018,"g":9,"n":"Archaludon","t":["Acero","Dragón"]},{"i":1019,"g":9,"n":"Hydrapple","t":["Planta","Dragón"]},{"i":1020,"g":9,"n":"Flamariete","t":["Fuego","Dragón"]},{"i":1021,"g":9,"n":"Electrofuria","t":["Eléctrico","Dragón"]},{"i":1022,"g":9,"n":"Ferromole","t":["Roca","Psíquico"]},{"i":1023,"g":9,"n":"Ferrotesta","t":["Acero","Psíquico"]},{"i":1024,"g":9,"n":"Terapagos","t":["Normal"]},{"i":1025,"g":9,"n":"Pecharunt","t":["Veneno","Fantasma"]}];
+const REGIONS = {1:'Kanto',2:'Johto',3:'Hoenn',4:'Sinnoh',5:'Teselia',6:'Kalos',7:'Alola',8:'Galar',9:'Paldea'};
+const COLORS = {Normal:'#9a9a78',Fuego:'#f08030',Agua:'#6890f0','Eléctrico':'#e8b800',Planta:'#58b848',Hielo:'#58c8c8',
+  Lucha:'#c03028',Veneno:'#a040a0',Tierra:'#c8a040',Volador:'#8f7ff0','Psíquico':'#f85888',Bicho:'#a8b820',Roca:'#a89038',
+  Fantasma:'#705898','Dragón':'#7038f8',Siniestro:'#5a4838',Acero:'#8a8aa8',Hada:'#ee99ac'};
+DATA.forEach(p=>p.t=p.t.map(t=>t==='Oscuro'?'Siniestro':t));
+const $=id=>document.getElementById(id);
+const art=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+
+let sel=new Set([1,2,3,4,5,6,7,8,9]), list=[], idx=0, res=[], mode='dex', state='ask', tries=0;
+
+/* ---------- landing ---------- */
+const ROMAN={1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII',8:'VIII',9:'IX'};
+const RANGE={1:'#1–151',2:'#152–251',3:'#252–386',4:'#387–493',5:'#494–649',6:'#650–721',7:'#722–809',8:'#810–905',9:'#906–1025'};
+$('gens').innerHTML=[1,2,3,4,5,6,7,8,9].map(g=>`<button class="gen sel" data-g="${g}"><div class="num">Gen ${ROMAN[g]}</div><div class="reg">${REGIONS[g]}</div><div class="rng">${RANGE[g]}</div></button>`).join('');
+function refresh(){
+  document.querySelectorAll('.gen').forEach(b=>b.classList.toggle('sel',sel.has(+b.dataset.g)));
+  const n=DATA.filter(p=>sel.has(p.g)).length;
+  $('count').textContent=n?`${n} Pokémon seleccionados`:'Elige al menos una generación';
+  $('mAlpha').disabled=$('mDex').disabled=!n;
+  $('allBtn').textContent=sel.size===9?'Quitar todas':'Seleccionar todas';
+}
+$('gens').onclick=e=>{const b=e.target.closest('.gen');if(!b)return;const g=+b.dataset.g;sel.has(g)?sel.delete(g):sel.add(g);refresh()};
+$('allBtn').onclick=()=>{sel=sel.size===9?new Set():new Set([1,2,3,4,5,6,7,8,9]);refresh()};
+let fmt='map';
+$('fmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;fmt=b.dataset.f;document.querySelectorAll('#fmt button').forEach(x=>x.classList.toggle('on',x===b))};
+$('mAlpha').onclick=()=>start('alpha');
+$('mDex').onclick=()=>start('dex');
+refresh();
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+
+/* ---------- helpers ---------- */
+function norm(s){return s.toLowerCase().replace(/♀/g,'f').replace(/♂/g,'m').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- game ---------- */
+function start(m){
+  mode=m;
+  list=DATA.filter(p=>sel.has(p.g));
+  list=m==='alpha'?[...list].sort((a,b)=>a.n.localeCompare(b.n,'es')):[...list].sort((a,b)=>a.i-b.i);
+  fmt==='map'?buildMap():begin();
+}
+
+/* ---------- mapa completo ---------- */
+const SPR='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
+const spriteChain=id=>id<=649?[`${SPR}versions/generation-v/black-white/animated/${id}.gif`,`${SPR}${id}.png`,art(id)]:[`${SPR}${id}.png`,art(id)];
+let prog={};try{prog=JSON.parse(localStorage.getItem('pokeprog')||'{}')}catch(e){}
+const saveProg=()=>{try{localStorage.setItem('pokeprog',JSON.stringify(prog))}catch(e){}};
+const byId=Object.fromEntries(DATA.map(p=>[p.i,p]));
+const tolOf=p=>{const b=norm(p.n).length;return /[♀♂]/.test(p.n)?0:b>=9?2:b>=4?1:0};
+
+function buildMap(){
+  const groups=[];let cur=null;
+  list.forEach(p=>{
+    const k=mode==='dex'?p.g:norm(p.n)[0].toUpperCase();
+    if(!cur||cur.k!==k){cur={k,items:[]};groups.push(cur)}
+    cur.items.push(p);
+  });
+  $('mapBody').innerHTML=groups.map(g=>{
+    const title=mode==='dex'?`Gen ${ROMAN[g.k]} · ${REGIONS[g.k]}`:g.k;
+    const cells=g.items.map(p=>`<div class="cell" data-i="${p.i}"><span class="n">#${String(p.i).padStart(3,'0')}</span><button class="cf" title="Completar nombre">✨</button>
+      <img loading="lazy" data-s="0" src="${spriteChain(p.i)[0]}" alt="">
+      <div class="ty">${p.t.map(t=>`<i style="background:${COLORS[t]||'#777'}">${t}</i>`).join('')}</div>
+      <input aria-label="Nombre del Pokémon nº ${p.i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${/[♀♂]/.test(p.n)?'nombre (f / m)':'nombre…'}"><div class="hn"></div></div>`).join('');
+    return `<div class="grp"><h3>${title}<small>${g.items.length} Pokémon</small></h3><div class="grid">${cells}</div></div>`;
+  }).join('');
+  document.querySelectorAll('#mapBody .cell').forEach(c=>{if(prog[c.dataset.i])lock(c,prog[c.dataset.i],false)});
+  $('mfilter').classList.remove('on');$('mapBody').classList.remove('pend');
+  show('map');window.scrollTo(0,0);mapStats();
+}
+function lock(c,kind,save=true){
+  const p=byId[c.dataset.i],inp=c.querySelector('input');
+  inp.value=p.n;inp.disabled=true;c.className='cell done '+(kind==='ok'?'ok':'help');c.querySelector('.hn').textContent='';
+  if(save){prog[p.i]=kind;saveProg();mapStats()}
+}
+function nextOpen(c){
+  const all=[...document.querySelectorAll('#mapBody .cell:not(.done)')];
+  const n=all.find(x=>c.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING)||all[0];
+  if(n){n.querySelector('input').focus({preventScroll:true});n.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+function tryCell(c,final){
+  const p=byId[c.dataset.i],inp=c.querySelector('input'),raw=inp.value.trim();
+  if(!raw)return false;
+  const d=lev(norm(raw),norm(p.n));
+  if(d===0||(final&&d<=tolOf(p))){lock(c,'ok');return true}
+  if(final){
+    c.classList.remove('no');void c.offsetWidth;c.classList.add('no');
+    c.querySelector('.hn').textContent=(d<=Math.max(2,Math.ceil(norm(p.n).length/3))?'¡Cerca! ':'')+`Empieza por ${p.n[0]} · ${p.n.length} letras`;
+    inp.select();
+  }
+  return false;
+}
+function mapStats(){
+  const ids=list.map(p=>p.i),done=ids.filter(i=>prog[i]),help=done.filter(i=>prog[i]==='help').length;
+  $('mbar').style.width=(done.length/ids.length*100)+'%';
+  $('mcount').textContent=done.length===ids.length?`🎉 ¡Completo! (${help} con ayuda)`:`${done.length} / ${ids.length}`;
+  document.querySelectorAll('#mapBody .grp').forEach(g=>g.hidden=$('mapBody').classList.contains('pend')&&!g.querySelector('.cell:not(.done)'));
+}
+$('mapBody').addEventListener('input',e=>{const c=e.target.closest('.cell');if(c&&tryCell(c,false))nextOpen(c)});
+$('mapBody').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const c=e.target.closest('.cell');if(c){if(tryCell(c,true))nextOpen(c)}});
+$('mapBody').addEventListener('click',e=>{if(!e.target.classList.contains('cf'))return;lock(e.target.closest('.cell'),'help')});
+$('mapBody').addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG')return;const ch=spriteChain(im.closest('.cell').dataset.i),s=+im.dataset.s+1;
+  if(s<ch.length){im.dataset.s=s;im.src=ch[s]}},true);
+$('mfilter').onclick=()=>{const on=$('mapBody').classList.toggle('pend');$('mfilter').classList.toggle('on',on);mapStats()};
+$('mreset').onclick=()=>{if(!confirm('¿Borrar tu progreso de estos Pokémon?'))return;list.forEach(p=>delete prog[p.i]);saveProg();buildMap()};
+$('mback').onclick=()=>show('home');
+function begin(){idx=0;res=[];show('game');load()}
+function load(){
+  const p=list[idx];state='ask';tries=0;
+  $('bar').style.width=(idx/list.length*100)+'%';
+  $('pn').textContent=`${idx+1} / ${list.length}`;
+  $('tag').textContent=mode==='dex'?`Pokédex Nº ${String(p.i).padStart(3,'0')}`:`Orden alfabético · Gen ${ROMAN[p.g]}`;
+  const im=$('img');im.classList.remove('pop');im.src=art(p.i);
+  $('types').innerHTML=p.t.map(t=>`<span class="type" style="background:${COLORS[t]||'#777'}">${t}</span>`).join('');
+  const i=$('inp');i.value='';i.className='';i.disabled=false;i.placeholder=/[♀♂]/.test(p.n)?'Escribe el nombre (añade f / m)':'Escribe el nombre…';
+  $('msg').className='msg';$('msg').innerHTML='';
+  $('fill').style.visibility=$('skip').style.visibility='visible';
+  $('go').textContent='OK';
+  i.focus();
+  const nx=list[idx+1];if(nx)new Image().src=art(nx.i);
+}
+function settle(kind,html){ // kind: ok | help | skip
+  state='done';
+  res.push({p:list[idx],k:kind});
+  $('inp').disabled=true;
+  $('img').classList.add('pop');
+  $('msg').className='msg '+(kind==='ok'?'ok':kind==='help'?'help':'no');
+  $('msg').innerHTML=html;
+  $('fill').style.visibility=$('skip').style.visibility='hidden';
+  $('go').textContent=idx+1>=list.length?'Fin':'Siguiente →';
+  $('bar').style.width=((idx+1)/list.length*100)+'%';
+}
+function check(){
+  if(state==='done')return next();
+  const p=list[idx],raw=$('inp').value.trim();
+  if(!raw)return;
+  const a=norm(raw),b=norm(p.n),d=lev(a,b),special=/[♀♂]/.test(p.n);
+  const tol=special?0:b.length>=9?2:b.length>=4?1:0;
+  const i=$('inp');
+  if(d===0){
+    i.className='ok';
+    const exact=raw===p.n;
+    settle('ok',exact?`¡Correcto! <b>${esc(p.n)}</b>`:`¡Correcto! Se escribe <b>${esc(p.n)}</b>`);
+  }else if(d<=tol){
+    i.className='ok';i.value=p.n;
+    settle('ok',`¡Casi! Lo has escrito con un fallo. Se escribe <b>${esc(p.n)}</b>`);
+  }else{
+    tries++;i.className='';void i.offsetWidth;i.className='no';
+    const near=d<=Math.max(2,Math.ceil(b.length/3));
+    $('msg').className='msg no';
+    $('msg').innerHTML=near?`Estás cerca… empieza por <b>${esc(p.n[0])}</b> y tiene ${p.n.length} letras`:(tries>=2?`Todavía no. Empieza por <b>${esc(p.n[0])}</b> · ${p.n.length} letras`:'No es ese. ¡Prueba otra vez!');
+    i.select();
+  }
+}
+function fill(){
+  if(state==='done')return;
+  const p=list[idx];
+  $('inp').value=p.n;$('inp').className='help';
+  settle('help',`Se llama <b>${esc(p.n)}</b>. ¡Apréndetelo!`);
+}
+function skip(){
+  if(state==='done')return;
+  const p=list[idx];
+  $('inp').value=p.n;$('inp').className='no';
+  settle('skip',`Era <b>${esc(p.n)}</b>`);
+}
+function next(){
+  idx++;
+  if(idx>=list.length)return finish();
+  load();
+}
+function finish(){
+  const c=k=>res.filter(r=>r.k===k).length;
+  $('sOk').textContent=c('ok');$('sHelp').textContent=c('help');$('sSkip').textContent=c('skip');
+  const rev=res.filter(r=>r.k!=='ok');
+  $('review').innerHTML=rev.length?rev.map(r=>`<span class="chip ${r.k==='help'?'h':'s'}">${esc(r.p.n)}</span>`).join(''):'<span class="chip">¡Perfecto, sin fallos!</span>';
+  show('end');
+}
+$('go').onclick=check;$('fill').onclick=fill;$('skip').onclick=skip;
+$('inp').addEventListener('keydown',e=>{
+  if(e.key==='Enter')check();
+  if(e.key==='Tab'){e.preventDefault();fill()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&state==='done'&&$('game').classList.contains('on')&&document.activeElement!==$('inp'))next()});
+$('back').onclick=()=>show('home');
+$('again').onclick=begin;
+$('menu').onclick=()=>show('home');
+$('img').onerror=function(){this.removeAttribute('src');this.alt='Imagen no disponible'};
+</script>
+</body>
+</html>
